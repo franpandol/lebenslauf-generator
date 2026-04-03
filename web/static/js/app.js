@@ -3,7 +3,7 @@ const PREVIEW_DEBOUNCE_MS = 800;
 const UI_LANG_STORAGE_KEY = "lebgen-ui-lang";
 
 /** @type {"en" | "es" | "de"} */
-let uiLang = "en";
+let uiLang = "es";
 
 const UI_STRINGS = {
     en: {
@@ -19,6 +19,26 @@ const UI_STRINGS = {
         optThemeModern: "Modern",
         labelPersonalJson: "Personal JSON",
         labelExperienceJson: "Experience JSON",
+        labelJsonEditors: "JSON editors",
+        formatHelpSummary: "JSON format reference",
+        formatHelpLead:
+            "Two JSON objects: identity and contact in the left editor; work history, education, and skills in the right. Dates use ISO YYYY-MM-DD. If something does not match the schema, the preview shows a validation error.",
+        formatHelpPersonalTitle: "Personal (left editor)",
+        formatHelpPersonalLi1: "full_name (text) is required.",
+        formatHelpPersonalLi2: "title and summary are optional (text).",
+        formatHelpPersonalLi3:
+            "Under contact, email is required. Optional: phone, location, website (full https URL).",
+        formatHelpPersonalLi4: "socials is an array of objects with platform and url (https).",
+        formatHelpPlatformsIntro: "For each social entry, platform must be exactly",
+        formatHelpPlatformsOutro: "and url a valid https URL.",
+        formatHelpExperienceTitle: "Experience (right editor)",
+        formatHelpExperienceLi1:
+            "experiences: list of roles with role, company, start, and usually current (true/false). Use end only when the role is not current.",
+        formatHelpExperienceLi2:
+            "Per role, optional: location, summary, achievements (text lines), tech (text lines), projects (each with name, description; repo and link as https URLs).",
+        formatHelpExperienceLi3: "education: degree and institution; start, end, and details optional.",
+        formatHelpExperienceLi4:
+            "skills: object with text arrays — languages, frameworks, databases, cloud, tools, soft_skills (use [] if empty).",
         editorHeading: "Editor",
         editorHelp:
             "Edit JSON below. Preview runs locally via Python in the browser. Serve this folder over HTTP (not file://) so the wheel can load.",
@@ -31,6 +51,8 @@ const UI_STRINGS = {
         statusErrorPrefix: "Error:",
         btnRefreshPreview: "Refresh preview",
         btnPrintPdf: "Print / Save as PDF",
+        actionGroupPdf: "PDF",
+        actionGroupFiles: "JSON files",
         btnImport: "Import from JSON file",
         btnExport: "Export JSON bundle",
         previewHeading: "Live Preview",
@@ -64,6 +86,26 @@ const UI_STRINGS = {
         optThemeModern: "Moderno",
         labelPersonalJson: "JSON personal",
         labelExperienceJson: "JSON de experiencia",
+        labelJsonEditors: "Editores JSON",
+        formatHelpSummary: "Referencia del formato JSON",
+        formatHelpLead:
+            "Dos objetos JSON: identidad y contacto en el editor izquierdo; experiencia laboral, formación y habilidades en el derecho. Las fechas van en formato ISO AAAA-MM-DD. Si algo no encaja con el esquema, la vista previa mostrará el error de validación.",
+        formatHelpPersonalTitle: "JSON personal (editor izquierdo)",
+        formatHelpPersonalLi1: "full_name (texto) es obligatorio.",
+        formatHelpPersonalLi2: "title y summary son opcionales (texto).",
+        formatHelpPersonalLi3:
+            "En contact, email es obligatorio. Opcionales: phone, location, website (URL https completa).",
+        formatHelpPersonalLi4: "socials es una lista de objetos con platform y url (https).",
+        formatHelpPlatformsIntro: "En cada red social, platform debe ser exactamente",
+        formatHelpPlatformsOutro: "y url una URL https válida.",
+        formatHelpExperienceTitle: "JSON de experiencia (editor derecho)",
+        formatHelpExperienceLi1:
+            "experiences: lista de puestos con role, company, start y normalmente current (true/false). Usa end solo si no es el puesto actual.",
+        formatHelpExperienceLi2:
+            "Por puesto, opcionales: location, summary, achievements (textos), tech (textos), projects (cada uno con name, description; repo y link como URLs https).",
+        formatHelpExperienceLi3: "education: degree e institution; start, end y details opcionales.",
+        formatHelpExperienceLi4:
+            "skills: objeto con listas de texto — languages, frameworks, databases, cloud, tools, soft_skills (usa [] si está vacío).",
         editorHeading: "Editor",
         editorHelp:
             "Edita el JSON de abajo. La vista previa se ejecuta en Python en tu navegador. Sirve esta carpeta por HTTP (no file://) para poder cargar el paquete wheel.",
@@ -76,6 +118,8 @@ const UI_STRINGS = {
         statusErrorPrefix: "Error:",
         btnRefreshPreview: "Actualizar vista previa",
         btnPrintPdf: "Imprimir / Guardar como PDF",
+        actionGroupPdf: "PDF",
+        actionGroupFiles: "Archivos JSON",
         btnImport: "Importar desde archivo JSON",
         btnExport: "Exportar paquete JSON",
         previewHeading: "Vista previa",
@@ -109,6 +153,26 @@ const UI_STRINGS = {
         optThemeModern: "Modern",
         labelPersonalJson: "JSON Personendaten",
         labelExperienceJson: "JSON Berufserfahrung",
+        labelJsonEditors: "JSON-Editoren",
+        formatHelpSummary: "JSON-Format — Kurzreferenz",
+        formatHelpLead:
+            "Zwei JSON-Objekte: Identität und Kontakt im linken Editor; Berufserfahrung, Ausbildung und Fähigkeiten im rechten. Daten im ISO-Format JJJJ-MM-TT. Weicht etwas vom Schema ab, zeigt die Vorschau einen Validierungsfehler.",
+        formatHelpPersonalTitle: "JSON Personendaten (links)",
+        formatHelpPersonalLi1: "full_name (Text) ist Pflicht.",
+        formatHelpPersonalLi2: "title und summary sind optional (Text).",
+        formatHelpPersonalLi3:
+            "Unter contact ist email Pflicht. Optional: phone, location, website (vollständige https-URL).",
+        formatHelpPersonalLi4: "socials ist eine Liste von Objekten mit platform und url (https).",
+        formatHelpPlatformsIntro: "Pro Eintrag muss platform genau einer der Werte sein:",
+        formatHelpPlatformsOutro: "und url eine gültige https-URL.",
+        formatHelpExperienceTitle: "JSON Berufserfahrung (rechts)",
+        formatHelpExperienceLi1:
+            "experiences: Liste von Positionen mit role, company, start und üblicherweise current (true/false). end nur setzen, wenn die Position nicht aktuell ist.",
+        formatHelpExperienceLi2:
+            "Pro Position optional: location, summary, achievements (Texte), tech (Texte), projects (je mit name, description; repo und link als https-URLs).",
+        formatHelpExperienceLi3: "education: degree und institution; start, end und details optional.",
+        formatHelpExperienceLi4:
+            "skills: Objekt mit Text-Arrays — languages, frameworks, databases, cloud, tools, soft_skills (bei leer [] verwenden).",
         editorHeading: "Editor",
         editorHelp:
             "JSON unten bearbeiten. Die Vorschau läuft lokal mit Python im Browser. Diesen Ordner per HTTP bereitstellen (nicht file://), damit das Wheel geladen werden kann.",
@@ -121,6 +185,8 @@ const UI_STRINGS = {
         statusErrorPrefix: "Fehler:",
         btnRefreshPreview: "Vorschau aktualisieren",
         btnPrintPdf: "Drucken / Als PDF speichern",
+        actionGroupPdf: "PDF",
+        actionGroupFiles: "JSON-Dateien",
         btnImport: "Aus JSON-Datei importieren",
         btnExport: "JSON-Paket exportieren",
         previewHeading: "Vorschau",
@@ -157,14 +223,11 @@ function detectDefaultUiLang() {
     } catch {
         /* private mode */
     }
-    const nav = ((typeof navigator !== "undefined" && navigator.language) || "en").toLowerCase();
-    if (nav.startsWith("es")) {
-        return "es";
-    }
+    const nav = ((typeof navigator !== "undefined" && navigator.language) || "").toLowerCase();
     if (nav.startsWith("de")) {
         return "de";
     }
-    return "en";
+    return "es";
 }
 
 /**

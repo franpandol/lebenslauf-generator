@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="es">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -9,58 +9,109 @@
     <script defer src="static/js/app.js"></script>
 </head>
 <body>
-    <header class="page-header">
-        <div class="container page-header-top">
-            <div class="page-header-intro">
-                <h1 data-i18n="productName">LebGen</h1>
-                <p class="muted" data-i18n="tagline">Generate polished CV PDFs from structured JSON in your browser (Pyodide). Use Print → Save as PDF for download.</p>
+    <header class="app-header">
+        <div class="container header-inner">
+            <div class="brand-block">
+                <h1 class="product-title" data-i18n="productName">LebGen</h1>
+                <p class="tagline muted" data-i18n="tagline">Generate polished CV PDFs from structured JSON in your browser (Pyodide). Use Print → Save as PDF for download.</p>
             </div>
-            <div class="ui-lang-field">
-                <label for="ui-lang" data-i18n="labelUiLanguage">Interface language</label>
-                <select id="ui-lang" name="ui-lang" aria-label="Interface language">
+            <div class="header-locale">
+                <label class="field-label" for="ui-lang" data-i18n="labelUiLanguage">Interface language</label>
+                <select id="ui-lang" name="ui-lang" class="input-control" aria-label="Interface language">
+                    <option value="es" selected>Español</option>
                     <option value="en">English</option>
-                    <option value="es">Español</option>
                     <option value="de">Deutsch</option>
                 </select>
             </div>
         </div>
     </header>
 
-    <main class="container">
-        <section class="layout-grid">
-            <section class="panel">
-                <h2 data-i18n="editorHeading">Editor</h2>
-                <p class="muted" data-i18n="editorHelp">
-                    Edit JSON below. Preview runs locally via Python in the browser. Serve this folder over HTTP (not file://) so the wheel can load.
-                </p>
-                <p id="pyodide-status" class="pyodide-status" aria-live="polite" data-i18n="statusInitializing">Initializing…</p>
+    <main class="container main-content">
+        <div class="workspace">
+            <article class="surface editor-card" aria-labelledby="editor-title">
+                <header class="surface-head">
+                    <h2 id="editor-title" class="surface-title" data-i18n="editorHeading">Editor</h2>
+                    <p class="surface-desc muted" data-i18n="editorHelp">
+                        Edit JSON below. Preview runs locally via Python in the browser. Serve this folder over HTTP (not file://) so the wheel can load.
+                    </p>
+                </header>
 
-                <form id="cv-form">
-                    <div class="cv-output-box">
-                        <h3 class="panel-subheading" data-i18n="headingCvOutput">Generated CV language</h3>
-                        <p id="hint-cv-lang-desc" class="muted hint-cv-lang" data-i18n="hintCvLanguage">
+                <form id="cv-form" class="editor-form">
+                    <div class="run-status" role="status">
+                        <p id="pyodide-status" class="run-status-line" aria-live="polite" data-i18n="statusInitializing">Initializing…</p>
+                    </div>
+
+                    <section class="form-block" aria-labelledby="cv-output-label">
+                        <h3 id="cv-output-label" class="block-title" data-i18n="headingCvOutput">Generated CV language</h3>
+                        <p id="hint-cv-lang-desc" class="block-hint muted" data-i18n="hintCvLanguage">
                             Section headings and dates in the preview and printed PDF follow this language. It is separate from the interface language in the header.
                         </p>
-                        <div class="field-row">
-                            <label for="lang" data-i18n="labelCvLanguage">Language for generated CV</label>
-                            <select id="lang" name="lang" aria-describedby="hint-cv-lang-desc">
-                                <option value="en" selected data-i18n-opt="optLangEn">English</option>
-                                <option value="es" data-i18n-opt="optLangEs">Spanish</option>
-                                <option value="de" data-i18n-opt="optLangDe">German</option>
-                            </select>
+                        <div class="options-grid">
+                            <div class="field-stack">
+                                <label class="field-label" for="lang" data-i18n="labelCvLanguage">Language for generated CV</label>
+                                <select id="lang" name="lang" class="input-control" aria-describedby="hint-cv-lang-desc">
+                                    <option value="en" selected data-i18n-opt="optLangEn">English</option>
+                                    <option value="es" data-i18n-opt="optLangEs">Spanish</option>
+                                    <option value="de" data-i18n-opt="optLangDe">German</option>
+                                </select>
+                            </div>
+                            <div class="field-stack">
+                                <label class="field-label" for="theme" data-i18n="labelTheme">Theme</label>
+                                <select id="theme" name="theme" class="input-control">
+                                    <option value="modern" selected data-i18n-opt="optThemeModern">Modern</option>
+                                </select>
+                            </div>
                         </div>
-                    </div>
+                    </section>
 
-                    <div class="field-row">
-                        <label for="theme" data-i18n="labelTheme">Theme</label>
-                        <select id="theme" name="theme">
-                            <option value="modern" selected data-i18n-opt="optThemeModern">Modern</option>
-                        </select>
-                    </div>
+                    <section class="form-block form-block--json" aria-labelledby="json-editors-label">
+                        <h3 id="json-editors-label" class="block-title" data-i18n="labelJsonEditors">JSON editors</h3>
 
-                    <div class="field-row">
-                        <label for="personal_json" data-i18n="labelPersonalJson">Personal JSON</label>
-                        <textarea id="personal_json" name="personal_json" rows="14">{
+                        <details class="format-help">
+                            <summary class="format-help-summary">
+                                <span class="format-help-summary-inner">
+                                    <span class="format-help-icon" aria-hidden="true">
+                                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+                                    </span>
+                                    <span data-i18n="formatHelpSummary">Referencia del formato JSON</span>
+                                </span>
+                            </summary>
+                            <div class="format-help-panel">
+                                <p class="format-help-lead" data-i18n="formatHelpLead">
+                                    Dos objetos JSON: identidad y contacto en el editor izquierdo; experiencia laboral, formación y habilidades en el derecho. Las fechas van en formato ISO AAAA-MM-DD. Si algo no encaja con el esquema, la vista previa mostrará el error de validación.
+                                </p>
+                                <div class="format-help-grid">
+                                    <section class="format-help-card" aria-labelledby="format-help-personal-title">
+                                        <h4 id="format-help-personal-title" class="format-help-card-title" data-i18n="formatHelpPersonalTitle">JSON personal</h4>
+                                        <ul class="format-help-list">
+                                            <li><span data-i18n="formatHelpPersonalLi1">full_name (texto) es obligatorio.</span></li>
+                                            <li><span data-i18n="formatHelpPersonalLi2">title y summary son opcionales (texto).</span></li>
+                                            <li><span data-i18n="formatHelpPersonalLi3">En contact, email es obligatorio. Opcionales: phone, location, website (URL https completa).</span></li>
+                                            <li><span data-i18n="formatHelpPersonalLi4">socials es una lista de objetos con platform y url (https).</span></li>
+                                        </ul>
+                                        <p class="format-help-platforms">
+                                            <span data-i18n="formatHelpPlatformsIntro">En cada red social, <code>platform</code> debe ser exactamente</span>
+                                            <span class="format-help-platform-codes"><code>Github</code>, <code>Gitlab</code>, <code>Linkedin</code>, <code>X</code>, <code>Medium</code>, <code>Website</code></span>
+                                            <span data-i18n="formatHelpPlatformsOutro">y <code>url</code> una URL https válida.</span>
+                                        </p>
+                                    </section>
+                                    <section class="format-help-card" aria-labelledby="format-help-exp-title">
+                                        <h4 id="format-help-exp-title" class="format-help-card-title" data-i18n="formatHelpExperienceTitle">JSON de experiencia</h4>
+                                        <ul class="format-help-list">
+                                            <li><span data-i18n="formatHelpExperienceLi1">experiences: lista de puestos con role, company, start y normalmente current (true/false). Usa end solo si no es el puesto actual.</span></li>
+                                            <li><span data-i18n="formatHelpExperienceLi2">Por puesto, opcionales: location, summary, achievements (textos), tech (textos), projects (cada uno con name, description; repo y link como URLs https).</span></li>
+                                            <li><span data-i18n="formatHelpExperienceLi3">education: degree e institution; start, end y details opcionales.</span></li>
+                                            <li><span data-i18n="formatHelpExperienceLi4">skills: objeto con listas de texto — languages, frameworks, databases, cloud, tools, soft_skills (usa [] si está vacío).</span></li>
+                                        </ul>
+                                    </section>
+                                </div>
+                            </div>
+                        </details>
+
+                        <div class="json-grid">
+                            <div class="json-pane">
+                                <label class="field-label" for="personal_json" data-i18n="labelPersonalJson">Personal JSON</label>
+                                <textarea id="personal_json" name="personal_json" class="input-control input-control--code" rows="14" spellcheck="false">{
   "full_name": "Jane Doe",
   "title": "Senior Backend Engineer",
   "summary": "Backend engineer focused on scalable APIs, distributed systems, and developer experience.",
@@ -76,11 +127,10 @@
     ]
   }
 }</textarea>
-                    </div>
-
-                    <div class="field-row">
-                        <label for="experience_json" data-i18n="labelExperienceJson">Experience JSON</label>
-                        <textarea id="experience_json" name="experience_json" rows="18">{
+                            </div>
+                            <div class="json-pane">
+                                <label class="field-label" for="experience_json" data-i18n="labelExperienceJson">Experience JSON</label>
+                                <textarea id="experience_json" name="experience_json" class="input-control input-control--code" rows="18" spellcheck="false">{
   "experiences": [
     {
       "role": "Senior Backend Engineer",
@@ -123,26 +173,37 @@
     "soft_skills": ["Technical leadership", "System design", "Mentoring"]
   }
 }</textarea>
-                    </div>
+                            </div>
+                        </div>
+                    </section>
 
-                    <div class="actions">
-                        <button type="button" class="secondary" id="preview-button" disabled data-i18n="btnRefreshPreview">Refresh preview</button>
-                        <button type="button" id="print-button" disabled data-i18n="btnPrintPdf">Print / Save as PDF</button>
-                    </div>
+                    <footer class="action-bar action-bar--editor">
+                        <div class="action-group" role="group" aria-labelledby="action-pdf-label">
+                            <span id="action-pdf-label" class="action-group-label" data-i18n="actionGroupPdf">PDF</span>
+                            <div class="action-group-inner">
+                                <button type="button" class="btn btn-primary" id="print-button" disabled data-i18n="btnPrintPdf">Print / Save as PDF</button>
+                            </div>
+                        </div>
+                        <div class="action-group" role="group" aria-labelledby="action-files-label">
+                            <span id="action-files-label" class="action-group-label" data-i18n="actionGroupFiles">JSON files</span>
+                            <div class="action-group-inner">
+                                <input id="json-file-input" class="file-input" type="file" accept="application/json" aria-label="JSON bundle file">
+                                <button type="button" class="btn btn-secondary" id="import-json-button" data-i18n="btnImport">Import from JSON file</button>
+                                <button type="button" class="btn btn-secondary" id="export-json-button" data-i18n="btnExport">Export JSON bundle</button>
+                            </div>
+                        </div>
+                    </footer>
                 </form>
+            </article>
 
-                <div class="actions">
-                    <input id="json-file-input" type="file" accept="application/json">
-                    <button type="button" class="secondary" id="import-json-button" data-i18n="btnImport">Import from JSON file</button>
-                    <button type="button" class="secondary" id="export-json-button" data-i18n="btnExport">Export JSON bundle</button>
-                </div>
-            </section>
-
-            <section class="panel preview-panel">
-                <h2 data-i18n="previewHeading">Live Preview</h2>
-                <div id="preview-panel"></div>
-            </section>
-        </section>
+            <article class="surface preview-card" aria-labelledby="preview-title">
+                <header class="preview-toolbar">
+                    <h2 id="preview-title" class="preview-toolbar-title" data-i18n="previewHeading">Live Preview</h2>
+                    <button type="button" class="btn btn-primary" id="preview-button" disabled data-i18n="btnRefreshPreview">Refresh preview</button>
+                </header>
+                <div id="preview-panel" class="preview-mount"></div>
+            </article>
+        </div>
     </main>
 </body>
 </html>
