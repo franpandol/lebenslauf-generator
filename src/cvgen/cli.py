@@ -1,5 +1,7 @@
 """Command-line interface for CVGen."""
 
+import shutil
+import subprocess
 from pathlib import Path
 
 import typer
@@ -8,6 +10,7 @@ from rich.panel import Panel
 
 from cvgen.i18n import Language
 from cvgen.loader import CVDataError, load_experience, load_personal
+from cvgen.pyodide_wheel import NoWheelError, sync_wheel_to_web
 from cvgen.renderer import RenderError, render_html, render_pdf
 
 app = typer.Typer(
@@ -111,6 +114,29 @@ def build(
     except Exception as e:
         console.print(f"[bold red]Unexpected Error:[/bold red] {e}", style="red")
         raise typer.Exit(code=1) from e
+
+
+@app.command("build-web")
+def build_web() -> None:
+    """Build the package wheel (``uv build``) and sync it to ``web/wheels/`` for the Pyodide UI."""
+    repo_root = Path(__file__).resolve().parent.parent.parent
+    uv_exe = shutil.which("uv")
+    if uv_exe is None:
+        console.print("[bold red]Error:[/bold red] uv is not on PATH.")
+        raise typer.Exit(code=1)
+
+    try:
+        subprocess.run([uv_exe, "build"], cwd=repo_root, check=True)
+    except subprocess.CalledProcessError as exc:
+        raise typer.Exit(exc.returncode) from exc
+
+    try:
+        dest = sync_wheel_to_web(repo_root)
+    except NoWheelError as exc:
+        console.print(f"[bold red]{exc}[/bold red]")
+        raise typer.Exit(code=1) from exc
+
+    console.print(f"[green]✓[/green] Pyodide wheel ready: [cyan]{dest}[/cyan]")
 
 
 @app.command()

@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CVGen</title>
+    <link rel="stylesheet" href="static/css/style.css">
+    <script src="https://cdn.jsdelivr.net/pyodide/v0.27.7/full/pyodide.js"></script>
+    <script defer src="static/js/app.js"></script>
+</head>
+<body>
+    <header class="page-header">
+        <div class="container">
+            <h1>CVGen</h1>
+            <p>Generate polished CV PDFs from structured JSON in your browser (Pyodide). Use Print → Save as PDF for download.</p>
+        </div>
+    </header>
+
+    <main class="container">
+        <section class="layout-grid">
+            <section class="panel">
+                <h2>Editor</h2>
+                <p class="muted">
+                    Edit JSON below. Preview runs locally via Python in the browser. Serve this folder over HTTP (not file://) so the wheel can load.
+                </p>
+                <p id="pyodide-status" class="pyodide-status" aria-live="polite">Initializing…</p>
+
+                <form id="cv-form">
+                    <div class="field-row">
+                        <label for="lang">Language</label>
+                        <select id="lang" name="lang">
+                            <option value="en" selected>English</option>
+                            <option value="es">Spanish</option>
+                        </select>
+                    </div>
+
+                    <div class="field-row">
+                        <label for="theme">Theme</label>
+                        <select id="theme" name="theme">
+                            <option value="modern" selected>Modern</option>
+                        </select>
+                    </div>
+
+                    <div class="field-row">
+                        <label for="personal_json">Personal JSON</label>
+                        <textarea id="personal_json" name="personal_json" rows="14">{
+  "full_name": "Jane Doe",
+  "title": "Senior Backend Engineer",
+  "summary": "Backend engineer focused on scalable APIs, distributed systems, and developer experience.",
+  "contact": {
+    "email": "jane.doe@example.com",
+    "phone": "+1 555 010 2345",
+    "location": "Austin, TX, USA",
+    "website": "https://janedoe.dev",
+    "socials": [
+      { "platform": "Github", "url": "https://github.com/janedoe" },
+      { "platform": "Linkedin", "url": "https://www.linkedin.com/in/janedoe" },
+      { "platform": "Website", "url": "https://janedoe.dev" }
+    ]
+  }
+}</textarea>
+                    </div>
+
+                    <div class="field-row">
+                        <label for="experience_json">Experience JSON</label>
+                        <textarea id="experience_json" name="experience_json" rows="18">{
+  "experiences": [
+    {
+      "role": "Senior Backend Engineer",
+      "company": "Acme Cloud",
+      "start": "2022-01-01",
+      "current": true,
+      "location": "Remote",
+      "summary": "Led backend architecture for a multi-tenant SaaS platform serving B2B customers.",
+      "achievements": [
+        "Designed and delivered REST APIs handling over 10M requests per day.",
+        "Reduced p95 latency by 38% through query optimization and async processing.",
+        "Implemented CI/CD pipelines with automated quality gates."
+      ],
+      "tech": ["Python", "FastAPI", "PostgreSQL", "Redis", "Docker"],
+      "projects": [
+        {
+          "name": "Billing Intelligence Platform",
+          "description": "Analytics and billing automation service for subscription businesses.",
+          "repo": "https://github.com/acme/billing-platform",
+          "link": "https://billing.acme.example"
+        }
+      ]
+    }
+  ],
+  "education": [
+    {
+      "degree": "BSc Computer Science",
+      "institution": "State University",
+      "start": "2015-01-01",
+      "end": "2019-01-01",
+      "details": "Focus on distributed systems and databases."
+    }
+  ],
+  "skills": {
+    "languages": ["Python", "SQL", "Go"],
+    "frameworks": ["FastAPI", "Django"],
+    "databases": ["PostgreSQL", "Redis"],
+    "cloud": ["AWS"],
+    "tools": ["Docker", "GitHub Actions", "Terraform"],
+    "soft_skills": ["Technical leadership", "System design", "Mentoring"]
+  }
+}</textarea>
+                    </div>
+
+                    <div class="actions">
+                        <button type="button" class="secondary" id="preview-button" disabled>Refresh preview</button>
+                        <button type="button" id="print-button" disabled>Print / Save as PDF</button>
+                    </div>
+                </form>
+
+                <div class="actions">
+                    <input id="json-file-input" type="file" accept="application/json">
+                    <button type="button" class="secondary" id="import-json-button">Import from JSON file</button>
+                    <button type="button" class="secondary" id="export-json-button">Export JSON bundle</button>
+                </div>
+            </section>
+
+            <section class="panel preview-panel">
+                <h2>Live Preview</h2>
+                <div id="preview-panel"></div>
+            </section>
+        </section>
+    </main>
+</body>
+</html>
