@@ -1,0 +1,25 @@
+{
+  "full_name": "Jane Doe",
+  "title": "Senior Backend Engineer",
+  "summary": "Backend engineer focused on scalable APIs, distributed systems, and developer experience.",
+  "contact": {
+    "email": "jane.doe@example.com",
+    "phone": "+1 555 010 2345",
+    "location": "Austin, TX, USA",
+    "website": "https://janedoe.dev",
+    "socials": [
+      {
+        "platform": "Github",
+        "url": "https://github.com/janedoe"
+      },
+      {
+        "platform": "Linkedin",
+        "url": "https://www.linkedin.com/in/janedoe"
+      },
+      {
+        "platform": "Website",
+        "url": "https://janedoe.dev"
+      }
+    ]
+  }
+}

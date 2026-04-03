@@ -1,0 +1,69 @@
+{
+  "experiences": [
+    {
+      "role": "Senior Backend Engineer",
+      "company": "Acme Cloud",
+      "start": "2022-01-01",
+      "current": true,
+      "location": "Remote",
+      "summary": "Led backend architecture for a multi-tenant SaaS platform serving B2B customers.",
+      "achievements": [
+        "Designed and delivered REST APIs handling over 10M requests per day.",
+        "Reduced p95 latency by 38% through query optimization and async processing.",
+        "Implemented CI/CD pipelines with automated quality gates."
+      ],
+      "tech": [
+        "Python",
+        "FastAPI",
+        "PostgreSQL",
+        "Redis",
+        "Docker"
+      ],
+      "projects": [
+        {
+          "name": "Billing Intelligence Platform",
+          "description": "Analytics and billing automation service for subscription businesses.",
+          "repo": "https://github.com/acme/billing-platform",
+          "link": "https://billing.acme.example"
+        }
+      ]
+    }
+  ],
+  "education": [
+    {
+      "degree": "BSc Computer Science",
+      "institution": "State University",
+      "start": "2015-01-01",
+      "end": "2019-01-01",
+      "details": "Focus on distributed systems and databases."
+    }
+  ],
+  "skills": {
+    "languages": [
+      "Python",
+      "SQL",
+      "Go"
+    ],
+    "frameworks": [
+      "FastAPI",
+      "Django"
+    ],
+    "databases": [
+      "PostgreSQL",
+      "Redis"
+    ],
+    "cloud": [
+      "AWS"
+    ],
+    "tools": [
+      "Docker",
+      "GitHub Actions",
+      "Terraform"
+    ],
+    "soft_skills": [
+      "Technical leadership",
+      "System design",
+      "Mentoring"
+    ]
+  }
+}
