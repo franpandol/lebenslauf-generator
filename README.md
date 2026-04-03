@@ -1,19 +1,20 @@
-# CVGen
+# LebGen
 
 [![CI](https://github.com/franpandol/lebenslauf-generator/actions/workflows/ci.yml/badge.svg)](https://github.com/franpandol/lebenslauf-generator/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 [![Python 3.12+](https://img.shields.io/badge/python-3.12%2B-blue.svg)](https://www.python.org/downloads/)
 
-CVGen generates professional CV PDFs from structured JSON using Python, Pydantic, Jinja2, and WeasyPrint.
+**LebGen** (*Lebenslauf generator*) turns structured JSON into polished CV / résumé PDFs. The Python package name and CLI are **`lebgen`**; the GitHub repository is [**lebenslauf-generator**](https://github.com/franpandol/lebenslauf-generator).
 
 The project ships with:
-- a CLI (`cvgen`) for local and CI workflows
+
+- a CLI (`lebgen`) for local and CI workflows
 - a static Pyodide web UI under `web/` with live preview and Print / Save as PDF in the browser
 
 ## Features
 
 - Type-safe data validation with Pydantic v2
-- Internationalization: English (`en`) and Spanish (`es`)
+- Internationalization: English (`en`), Spanish (`es`), and German (`de`) for CV labels and dates
 - Modern print-ready template with clean typography
 - Live preview in the browser via Pyodide (Python + Jinja2 + Pydantic)
 - Linting and tests via Ruff + pytest
@@ -29,7 +30,7 @@ uv sync --all-extras
 ### 2) Generate a CV with the CLI
 
 ```bash
-uv run cvgen build \
+uv run lebgen build \
   --personal data/personal.sample.json \
   --experience data/experience.sample.json \
   --lang en \
@@ -41,13 +42,13 @@ uv run cvgen build \
 Build the package wheel, copy it for the static app, and serve `web/` over HTTP (required so the browser can load the wheel):
 
 ```bash
-uv run cvgen build-web
+uv run lebgen build-web
 cd web && python -m http.server 8765
 ```
 
 Open `http://127.0.0.1:8765`. Use **Print / Save as PDF** for a PDF (browser-dependent layout). For WeasyPrint-identical PDFs, use the CLI above.
 
-The editor chrome supports **English, Spanish, or German** (interface language selector in the header; choice is saved in `localStorage` as `cvgen-ui-lang`). That is separate from **CV labels language** (`en` / `es` / `de` in the form), which controls section titles and dates inside the rendered CV.
+The editor chrome supports **English, Spanish, or German** (interface language selector in the header; choice is saved in `localStorage` as `lebgen-ui-lang`). That is separate from **CV labels language** (`en` / `es` / `de` in the form), which controls section titles and dates inside the rendered CV.
 
 ## Data Format
 
@@ -93,6 +94,7 @@ The editor chrome supports **English, Spanish, or German** (interface language s
 ```
 
 See complete examples in:
+
 - `data/personal.sample.json`
 - `data/experience.sample.json`
 

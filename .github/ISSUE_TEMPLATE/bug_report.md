@@ -24,7 +24,7 @@ What should happen instead?
 
 - OS:
 - Python version:
-- CVGen version:
+- LebGen version:
 
 ## Additional Context
 

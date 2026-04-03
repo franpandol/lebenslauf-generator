@@ -4,9 +4,11 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Project Overview
 
-CVGen is a professional CV/Resume PDF generator built with Python 3.12 and uv.
+**LebGen** is the product name; the installable Python package and CLI are **`lebgen`** (under `src/lebgen/`). The GitHub repository is **lebenslauf-generator**.
+
+LebGen is a professional CV/Resume PDF generator built with Python 3.12 and uv.
 It converts structured JSON into PDF resumes and includes:
-- A CLI (`cvgen`)
+- A CLI (`lebgen`)
 - A static Pyodide web UI under `web/` (in-browser preview; Print / Save as PDF)
 - Internationalization for CV output: English, Spanish, and German (`--lang` / web “Language for generated CV”)
 - A modern template theme (`modern`)
@@ -25,17 +27,17 @@ uv run pre-commit install
 ### Running the Application
 ```bash
 # Generate a CV from sample data
-uv run cvgen build \
+uv run lebgen build \
   --personal data/personal.sample.json \
   --experience data/experience.sample.json \
   --lang es \
   --out dist/CV_Sample.pdf
 
 # View all CLI options
-uv run cvgen build --help
+uv run lebgen build --help
 
 # Generate with debug HTML output (useful for troubleshooting styling)
-uv run cvgen build \
+uv run lebgen build \
   --personal data/personal.sample.json \
   --experience data/experience.sample.json \
   --lang es \
@@ -43,7 +45,7 @@ uv run cvgen build \
   --debug-html dist/debug.html
 
 # Build wheel and sync for the Pyodide UI, then serve the static site
-uv run cvgen build-web
+uv run lebgen build-web
 cd web && python -m http.server 8765
 # Open http://127.0.0.1:8765 (HTTP is required so the wheel can load)
 ```
@@ -111,7 +113,7 @@ uv run pre-commit run --all-files
 
 - **`web/`** (package): `schemas.py` with `WebFormPayload` for shared validation
 
-- **`web/`** (repo root): Static Pyodide app (`index.html`, `static/`, `wheels/*.whl` + `wheels/manifest.json` after `uv run cvgen build-web` or `scripts/sync_pyodide_wheel.py`). **Rebuild the wheel after changing Python code** (e.g. `Language` / `WebFormPayload` / renderer); otherwise the UI can show validation errors for newer options such as `lang=de`. UI copy is translated in `static/js/app.js` (`UI_STRINGS`); interface language uses `#ui-lang` and persists as `localStorage` key `cvgen-ui-lang` (default follows `navigator.language` for Spanish or German).
+- **`web/`** (repo root): Static Pyodide app (`index.html`, `static/`, `wheels/*.whl` + `wheels/manifest.json` after `uv run lebgen build-web` or `scripts/sync_pyodide_wheel.py`). **Rebuild the wheel after changing Python code** (e.g. `Language` / `WebFormPayload` / renderer); otherwise the UI can show validation errors for newer options such as `lang=de`. UI copy is translated in `static/js/app.js` (`UI_STRINGS`); interface language uses `#ui-lang` and persists as `localStorage` key `lebgen-ui-lang` (default follows `navigator.language` for Spanish or German).
 
 - **`cli.py`**: Typer-based CLI with rich console output
   - Single `build` command with required and optional parameters
@@ -158,8 +160,8 @@ WeasyPrint requires system-level dependencies:
 ## Extending the Project
 
 ### Adding a New Theme
-1. Create `src/cvgen/templates/themes/{theme_name}.html.j2`
-2. Create `src/cvgen/templates/styles/{theme_name}.css`
+1. Create `src/lebgen/templates/themes/{theme_name}.html.j2`
+2. Create `src/lebgen/templates/styles/{theme_name}.css`
 3. Update `Theme` literal type in `theming.py`
 4. Follow existing CSS patterns: use CSS variables, page-break controls, print-friendly styles
 

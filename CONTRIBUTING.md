@@ -1,4 +1,4 @@
-# Contributing to CVGen
+# Contributing to LebGen
 
 Thanks for your interest in contributing.
 
@@ -30,7 +30,7 @@ uv run pytest
 CLI:
 
 ```bash
-uv run cvgen build \
+uv run lebgen build \
   --personal data/personal.sample.json \
   --experience data/experience.sample.json \
   --lang en \
@@ -40,7 +40,7 @@ uv run cvgen build \
 Pyodide web UI:
 
 ```bash
-uv run cvgen build-web
+uv run lebgen build-web
 cd web && python -m http.server 8765
 ```
 
@@ -53,6 +53,6 @@ cd web && python -m http.server 8765
 
 ## Adding Features
 
-- **New theme**: add template and CSS under `src/cvgen/templates/`, then wire it in theming/renderer.
-- **New language**: add translations in `src/cvgen/i18n.py`.
+- **New theme**: add template and CSS under `src/lebgen/templates/`, then wire it in theming/renderer.
+- **New language**: add translations in `src/lebgen/i18n.py`.
 - **Data model changes**: update models, loaders, templates, and tests together.
