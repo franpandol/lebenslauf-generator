@@ -1,13 +1,13 @@
 const PYODIDE_INDEX_URL = "https://cdn.jsdelivr.net/pyodide/v0.27.7/full/";
 const PREVIEW_DEBOUNCE_MS = 800;
-const UI_LANG_STORAGE_KEY = "cvgen-ui-lang";
+const UI_LANG_STORAGE_KEY = "lebgen-ui-lang";
 
 /** @type {"en" | "es" | "de"} */
 let uiLang = "en";
 
 const UI_STRINGS = {
     en: {
-        productName: "CVGen",
+        productName: "LebGen",
         tagline:
             "Generate polished CV PDFs from structured JSON in your browser (Pyodide). Use Print → Save as PDF for download.",
         labelUiLanguage: "Interface language",
@@ -26,7 +26,7 @@ const UI_STRINGS = {
         statusLoadingPyodide: "Loading Pyodide…",
         statusInstallingDeps: "Installing pydantic, jinja2…",
         statusLoadingManifest: "Loading wheel manifest…",
-        statusLoadingWheel: "Loading CVGen wheel…",
+        statusLoadingWheel: "Loading LebGen wheel…",
         statusReady: "Ready.",
         statusErrorPrefix: "Error:",
         btnRefreshPreview: "Refresh preview",
@@ -43,16 +43,16 @@ const UI_STRINGS = {
         alertInvalidBundle: "Invalid JSON bundle. Expected keys: personal and experience.",
         alertExportInvalid: "Please provide valid JSON in both text areas before exporting.",
         errorMissingManifest:
-            "Missing wheels/manifest.json ({status}). Run: uv run cvgen build-web",
+            "Missing wheels/manifest.json ({status}). Run: uv run lebgen build-web",
         errorInvalidManifest:
-            'Invalid wheels/manifest.json: expected { "wheel": "cvgen-…-py3-none-any.whl" }',
+            'Invalid wheels/manifest.json: expected { "wheel": "lebgen-…-py3-none-any.whl" }',
         errorMissingWheel:
-            "Missing {path} ({status}). From repo root run: uv run cvgen build-web",
+            "Missing {path} ({status}). From repo root run: uv run lebgen build-web",
         errorInvalidWheel:
-            "{path} is not a valid .whl (expected a zip file). Re-run: uv run cvgen build-web",
+            "{path} is not a valid .whl (expected a zip file). Re-run: uv run lebgen build-web",
     },
     es: {
-        productName: "CVGen",
+        productName: "LebGen",
         tagline:
             "Genera CV en PDF a partir de JSON en el navegador (Pyodide). Usa Imprimir → Guardar como PDF para descargar.",
         labelUiLanguage: "Idioma de la interfaz",
@@ -71,7 +71,7 @@ const UI_STRINGS = {
         statusLoadingPyodide: "Cargando Pyodide…",
         statusInstallingDeps: "Instalando pydantic, jinja2…",
         statusLoadingManifest: "Cargando manifiesto del wheel…",
-        statusLoadingWheel: "Cargando paquete CVGen…",
+        statusLoadingWheel: "Cargando paquete LebGen…",
         statusReady: "Listo.",
         statusErrorPrefix: "Error:",
         btnRefreshPreview: "Actualizar vista previa",
@@ -88,16 +88,16 @@ const UI_STRINGS = {
         alertInvalidBundle: "Paquete JSON no válido. Se esperan las claves: personal y experience.",
         alertExportInvalid: "Introduce JSON válido en ambas áreas de texto antes de exportar.",
         errorMissingManifest:
-            "Falta wheels/manifest.json ({status}). Ejecuta: uv run cvgen build-web",
+            "Falta wheels/manifest.json ({status}). Ejecuta: uv run lebgen build-web",
         errorInvalidManifest:
-            'wheels/manifest.json no válido: se espera { "wheel": "cvgen-…-py3-none-any.whl" }',
+            'wheels/manifest.json no válido: se espera { "wheel": "lebgen-…-py3-none-any.whl" }',
         errorMissingWheel:
-            "Falta {path} ({status}). Desde la raíz del repo ejecuta: uv run cvgen build-web",
+            "Falta {path} ({status}). Desde la raíz del repo ejecuta: uv run lebgen build-web",
         errorInvalidWheel:
-            "{path} no es un .whl válido (se espera un zip). Ejecuta de nuevo: uv run cvgen build-web",
+            "{path} no es un .whl válido (se espera un zip). Ejecuta de nuevo: uv run lebgen build-web",
     },
     de: {
-        productName: "CVGen",
+        productName: "LebGen",
         tagline:
             "Erzeuge professionelle CV-PDFs aus JSON im Browser (Pyodide). Zum Speichern: Drucken → Als PDF speichern.",
         labelUiLanguage: "Oberflächensprache",
@@ -116,7 +116,7 @@ const UI_STRINGS = {
         statusLoadingPyodide: "Pyodide wird geladen…",
         statusInstallingDeps: "pydantic, jinja2 werden installiert…",
         statusLoadingManifest: "Wheel-Manifest wird geladen…",
-        statusLoadingWheel: "CVGen-Wheel wird geladen…",
+        statusLoadingWheel: "LebGen-Wheel wird geladen…",
         statusReady: "Fertig.",
         statusErrorPrefix: "Fehler:",
         btnRefreshPreview: "Vorschau aktualisieren",
@@ -134,13 +134,13 @@ const UI_STRINGS = {
         alertInvalidBundle: "Ungültiges JSON-Paket. Erwartete Schlüssel: personal und experience.",
         alertExportInvalid: "Bitte gültiges JSON in beiden Textfeldern eingeben, bevor du exportierst.",
         errorMissingManifest:
-            "wheels/manifest.json fehlt ({status}). Ausführen: uv run cvgen build-web",
+            "wheels/manifest.json fehlt ({status}). Ausführen: uv run lebgen build-web",
         errorInvalidManifest:
-            'Ungültige wheels/manifest.json: erwartet { "wheel": "cvgen-…-py3-none-any.whl" }',
+            'Ungültige wheels/manifest.json: erwartet { "wheel": "lebgen-…-py3-none-any.whl" }',
         errorMissingWheel:
-            "{path} fehlt ({status}). Im Projektroot ausführen: uv run cvgen build-web",
+            "{path} fehlt ({status}). Im Projektroot ausführen: uv run lebgen build-web",
         errorInvalidWheel:
-            "{path} ist kein gültiges .whl (ZIP erwartet). Erneut ausführen: uv run cvgen build-web",
+            "{path} ist kein gültiges .whl (ZIP erwartet). Erneut ausführen: uv run lebgen build-web",
     },
 };
 
@@ -260,7 +260,7 @@ async function refreshPreview() {
     try {
         const jsonStr = await pyodide.runPythonAsync(`
 import json
-from cvgen.browser_api import render_cv_preview
+from lebgen.browser_api import render_cv_preview
 json.dumps(render_cv_preview(personal_json, experience_json, _lang, _theme))
 `);
         const data = JSON.parse(jsonStr);
@@ -335,12 +335,12 @@ await micropip.install(["pydantic", "jinja2"])
         }
 
         const wheelAbsUrl = wheelUrlBusted(wheelRel);
-        pyodide.globals.set("_cvgen_wheel_url_json", JSON.stringify(wheelAbsUrl));
+        pyodide.globals.set("_lebgen_wheel_url_json", JSON.stringify(wheelAbsUrl));
 
         await pyodide.runPythonAsync(`
 import json
 import micropip
-_wheel_url = json.loads(_cvgen_wheel_url_json)
+_wheel_url = json.loads(_lebgen_wheel_url_json)
 await micropip.install(_wheel_url, deps=False)
 `);
 
@@ -406,7 +406,7 @@ function exportJsonBundle() {
         const blob = new Blob([JSON.stringify(bundle, null, 2)], { type: "application/json" });
         const link = document.createElement("a");
         link.href = URL.createObjectURL(blob);
-        link.download = "cvgen-data.json";
+        link.download = "lebgen-data.json";
         link.click();
         URL.revokeObjectURL(link.href);
     } catch {
