@@ -3,7 +3,7 @@
 from datetime import date
 from typing import Literal
 
-from pydantic import BaseModel, Field, HttpUrl
+from pydantic import BaseModel, ConfigDict, Field, HttpUrl
 
 
 class SocialLink(BaseModel):
@@ -146,3 +146,30 @@ class Experience(BaseModel):
     experiences: list[ExperienceItem] = Field(default_factory=list)
     education: list[EducationItem] = Field(default_factory=list)
     skills: Skills = Field(default_factory=Skills)
+
+
+class CvDocument(BaseModel):
+    """Single-file CV: profile plus work history, education, and skills as top-level sections.
+
+    Root keys:
+
+    - ``personal``: name, title, summary, contact (see ``Personal``).
+    - ``experiences``: list of work entries (see ``ExperienceItem``).
+    - ``education``: list of education entries (see ``EducationItem``).
+    - ``skills``: grouped skill lists (see ``Skills``).
+    """
+
+    model_config = ConfigDict(extra="forbid")
+
+    personal: Personal
+    experiences: list[ExperienceItem] = Field(default_factory=list)
+    education: list[EducationItem] = Field(default_factory=list)
+    skills: Skills = Field(default_factory=Skills)
+
+    def to_experience(self) -> Experience:
+        """Build the aggregate ``Experience`` model used by templates and PDF rendering."""
+        return Experience(
+            experiences=self.experiences,
+            education=self.education,
+            skills=self.skills,
+        )

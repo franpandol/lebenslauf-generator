@@ -2,20 +2,16 @@
 
 from lebgen.browser_api import render_cv_preview
 
-
-def _valid_personal() -> str:
-    return '{"full_name":"Jane Doe","contact":{"email":"jane@example.com"}}'
-
-
-def _valid_experience() -> str:
-    return '{"experiences":[],"education":[],"skills":{}}'
+_MIN_CV = (
+    '{"personal":{"full_name":"Jane Doe","contact":{"email":"jane@example.com"}},'
+    '"experiences":[],"education":[],"skills":{}}'
+)
 
 
 def test_render_cv_preview_success():
     """Valid JSON yields HTML and no error."""
     result = render_cv_preview(
-        _valid_personal(),
-        _valid_experience(),
+        _MIN_CV,
         "en",
         "modern",
     )
@@ -29,8 +25,7 @@ def test_render_cv_preview_success():
 def test_render_cv_preview_german():
     """German CV language is accepted (must match WebFormPayload / Language)."""
     result = render_cv_preview(
-        _valid_personal(),
-        _valid_experience(),
+        _MIN_CV,
         "de",
         "modern",
     )
@@ -44,7 +39,6 @@ def test_render_cv_preview_invalid_json():
     """Malformed JSON returns an error."""
     result = render_cv_preview(
         "{",
-        _valid_experience(),
         "en",
     )
 
@@ -56,8 +50,7 @@ def test_render_cv_preview_invalid_json():
 def test_render_cv_preview_invalid_lang():
     """Invalid language is rejected."""
     result = render_cv_preview(
-        _valid_personal(),
-        _valid_experience(),
+        _MIN_CV,
         "fr",
     )
 

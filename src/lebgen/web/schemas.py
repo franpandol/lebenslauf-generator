@@ -5,14 +5,13 @@ import json
 from pydantic import BaseModel, Field, ValidationError, field_validator
 
 from lebgen.i18n import CV_OUTPUT_LANG_CODES
-from lebgen.models import Experience, Personal
+from lebgen.models import CvDocument, Experience, Personal
 
 
 class WebFormPayload(BaseModel):
     """User-submitted form payload for preview and PDF generation."""
 
-    personal_json: str = Field(min_length=2)
-    experience_json: str = Field(min_length=2)
+    cv_json: str = Field(min_length=2)
     # Use ``str`` (not ``Language``) so Pyodide/Pydantic never applies a narrowed Literal schema.
     lang: str = "en"
     theme: str = "modern"
@@ -35,17 +34,18 @@ class WebFormPayload(BaseModel):
         return value
 
     def parse_models(self) -> tuple[Personal, Experience]:
-        """Parse and validate JSON payloads into domain models."""
+        """Parse and validate the combined JSON into domain models."""
         try:
-            personal_data = json.loads(self.personal_json)
-            experience_data = json.loads(self.experience_json)
+            data = json.loads(self.cv_json)
         except json.JSONDecodeError as exc:
             raise ValueError(f"Invalid JSON: {exc.msg}") from exc
 
+        if not isinstance(data, dict):
+            raise ValueError("Root JSON value must be an object.")
+
         try:
-            personal = Personal.model_validate(personal_data)
-            experience = Experience.model_validate(experience_data)
+            document = CvDocument.model_validate(data)
         except ValidationError as exc:
             raise ValueError(f"Validation error: {exc}") from exc
 
-        return personal, experience
+        return document.personal, document.to_experience()

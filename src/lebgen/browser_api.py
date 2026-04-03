@@ -10,16 +10,14 @@ from lebgen.web.schemas import WebFormPayload
 
 
 def render_cv_preview(
-    personal_json: str,
-    experience_json: str,
+    cv_json: str,
     lang: str,
     theme: str = "modern",
 ) -> dict[str, str | None]:
     """Parse JSON, validate, and render CV HTML for iframe preview.
 
     Args:
-        personal_json: Raw personal JSON string
-        experience_json: Raw experience JSON string
+        cv_json: Raw JSON with top-level ``personal``, ``experiences``, ``education``, and ``skills``.
         lang: Language code for CV labels (en, es, or de)
         theme: Theme name (only modern is supported)
 
@@ -29,8 +27,7 @@ def render_cv_preview(
     """
     try:
         payload = WebFormPayload(
-            personal_json=personal_json,
-            experience_json=experience_json,
+            cv_json=cv_json,
             lang=lang,
             theme=theme,
         )

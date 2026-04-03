@@ -9,7 +9,7 @@ from rich.console import Console
 from rich.panel import Panel
 
 from lebgen.i18n import Language
-from lebgen.loader import CVDataError, load_experience, load_personal
+from lebgen.loader import CVDataError, load_cv_document, load_experience, load_personal
 from lebgen.pyodide_wheel import NoWheelError, sync_wheel_to_web
 from lebgen.renderer import RenderError, render_html, render_pdf
 
@@ -23,21 +23,31 @@ console = Console()
 
 @app.command()
 def build(
-    personal: Path = typer.Option(
-        ...,
+    personal: Path | None = typer.Option(
+        None,
         "--personal",
         "-p",
-        help="Path to personal.json file",
+        help="Path to personal.json (use with --experience, or use --data instead)",
         exists=True,
         file_okay=True,
         dir_okay=False,
         readable=True,
     ),
-    experience: Path = typer.Option(
-        ...,
+    experience: Path | None = typer.Option(
+        None,
         "--experience",
         "-e",
-        help="Path to experience.json file",
+        help="Path to experience.json (use with --personal, or use --data instead)",
+        exists=True,
+        file_okay=True,
+        dir_okay=False,
+        readable=True,
+    ),
+    data: Path | None = typer.Option(
+        None,
+        "--data",
+        "-d",
+        help="Single CV JSON (personal, experiences, education, skills at top level)",
         exists=True,
         file_okay=True,
         dir_okay=False,
@@ -63,15 +73,32 @@ def build(
 ) -> None:
     """Build a CV PDF from JSON data files.
 
-    Example:
-        lebgen build --personal data/personal.json --experience data/experience.json
-                    --lang es --out CV_Sample.pdf
+    Examples:
+        lebgen build --personal data/personal.json --experience data/experience.json --out CV.pdf
+        lebgen build --data data/cv.json --lang es --out CV.pdf
     """
     try:
-        # Load and validate data
-        with console.status("[bold blue]Loading data..."):
-            personal_data = load_personal(personal)
-            experience_data = load_experience(experience)
+        if data is not None:
+            if personal is not None or experience is not None:
+                console.print(
+                    "[bold red]Error:[/bold red] use either [cyan]--data[/cyan] or both "
+                    "[cyan]--personal[/cyan] and [cyan]--experience[/cyan], not both.",
+                    style="red",
+                )
+                raise typer.Exit(code=1)
+            with console.status("[bold blue]Loading data..."):
+                personal_data, experience_data = load_cv_document(data)
+        elif personal is not None and experience is not None:
+            with console.status("[bold blue]Loading data..."):
+                personal_data = load_personal(personal)
+                experience_data = load_experience(experience)
+        else:
+            console.print(
+                "[bold red]Error:[/bold red] provide [cyan]--data[/cyan] "
+                "or both [cyan]--personal[/cyan] and [cyan]--experience[/cyan].",
+                style="red",
+            )
+            raise typer.Exit(code=1)
 
         console.print("[green]✓[/green] Data loaded and validated")
 

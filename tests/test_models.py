@@ -7,6 +7,7 @@ from pydantic import ValidationError
 
 from lebgen.models import (
     Contact,
+    CvDocument,
     EducationItem,
     Experience,
     ExperienceItem,
@@ -162,3 +163,35 @@ def test_experience_model():
     assert len(exp.experiences) == 1
     assert len(exp.education) == 1
     assert len(exp.skills.languages) == 1
+
+
+def test_cv_document_flat_sections():
+    """CvDocument uses top-level experiences, education, skills."""
+    doc = CvDocument(
+        personal=Personal(full_name="N", contact=Contact(email="n@x.co")),
+        experiences=[
+            ExperienceItem(role="Dev", company="Co", start=date(2021, 1, 1), current=True),
+        ],
+        education=[EducationItem(degree="BSc", institution="Uni")],
+        skills=Skills(languages=["Python"]),
+    )
+    agg = doc.to_experience()
+    assert len(agg.experiences) == 1
+    assert len(agg.education) == 1
+    assert agg.skills.languages == ["Python"]
+
+
+def test_cv_document_forbids_nested_experience_key():
+    """Nested ``experience`` object is not accepted; use top-level sections."""
+    raw = {
+        "personal": {"full_name": "N", "contact": {"email": "n@x.co"}},
+        "experience": {
+            "experiences": [
+                {"role": "Dev", "company": "Co", "start": "2020-01-01", "current": True},
+            ],
+            "education": [],
+            "skills": {},
+        },
+    }
+    with pytest.raises(ValidationError):
+        CvDocument.model_validate(raw)

@@ -5,7 +5,7 @@ from pathlib import Path
 
 import pytest
 
-from lebgen.loader import CVDataError, load_experience, load_personal
+from lebgen.loader import CVDataError, load_cv_document, load_experience, load_personal
 
 
 @pytest.fixture
@@ -133,3 +133,28 @@ def test_load_experience_as_string(tmp_experience_json):
     """Test that string paths work as input."""
     experience = load_experience(str(tmp_experience_json))
     assert len(experience.experiences) == 1
+
+
+def test_load_cv_document_flat(tmp_path):
+    """Single-file CV with top-level sections."""
+    p = tmp_path / "cv.json"
+    p.write_text(
+        '{"personal":{"full_name":"U","contact":{"email":"u@x.co"}},'
+        '"experiences":[],"education":[],"skills":{}}',
+        encoding="utf-8",
+    )
+    personal, experience = load_cv_document(p)
+    assert personal.full_name == "U"
+    assert experience.experiences == []
+
+
+def test_load_cv_document_rejects_nested_experience(tmp_path):
+    """Nested experience key is not accepted."""
+    p = tmp_path / "cv.json"
+    p.write_text(
+        '{"personal":{"full_name":"U","contact":{"email":"u@x.co"}},'
+        '"experience":{"experiences":[],"education":[],"skills":{}}}',
+        encoding="utf-8",
+    )
+    with pytest.raises(CVDataError, match="Validation errors"):
+        load_cv_document(p)
