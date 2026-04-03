@@ -1,8 +1,209 @@
 const PYODIDE_INDEX_URL = "https://cdn.jsdelivr.net/pyodide/v0.27.7/full/";
 const PREVIEW_DEBOUNCE_MS = 800;
+const UI_LANG_STORAGE_KEY = "cvgen-ui-lang";
+
+/** @type {"en" | "es" | "de"} */
+let uiLang = "en";
+
+const UI_STRINGS = {
+    en: {
+        productName: "CVGen",
+        tagline:
+            "Generate polished CV PDFs from structured JSON in your browser (Pyodide). Use Print → Save as PDF for download.",
+        labelUiLanguage: "Interface language",
+        headingCvOutput: "Generated CV language",
+        hintCvLanguage:
+            "Section headings and dates in the preview and printed PDF follow this language. It is separate from the interface language in the header.",
+        labelCvLanguage: "Language for generated CV",
+        labelTheme: "Theme",
+        optThemeModern: "Modern",
+        labelPersonalJson: "Personal JSON",
+        labelExperienceJson: "Experience JSON",
+        editorHeading: "Editor",
+        editorHelp:
+            "Edit JSON below. Preview runs locally via Python in the browser. Serve this folder over HTTP (not file://) so the wheel can load.",
+        statusInitializing: "Initializing…",
+        statusLoadingPyodide: "Loading Pyodide…",
+        statusInstallingDeps: "Installing pydantic, jinja2…",
+        statusLoadingManifest: "Loading wheel manifest…",
+        statusLoadingWheel: "Loading CVGen wheel…",
+        statusReady: "Ready.",
+        statusErrorPrefix: "Error:",
+        btnRefreshPreview: "Refresh preview",
+        btnPrintPdf: "Print / Save as PDF",
+        btnImport: "Import from JSON file",
+        btnExport: "Export JSON bundle",
+        previewHeading: "Live Preview",
+        previewUnavailable: "Preview unavailable",
+        iframePreviewTitle: "CV preview",
+        optLangEn: "English",
+        optLangEs: "Spanish",
+        optLangDe: "German",
+        alertNothingToPrint: "Nothing to print yet. Wait for preview or fix errors.",
+        alertInvalidBundle: "Invalid JSON bundle. Expected keys: personal and experience.",
+        alertExportInvalid: "Please provide valid JSON in both text areas before exporting.",
+        errorMissingManifest:
+            "Missing wheels/manifest.json ({status}). Run: uv run cvgen build-web",
+        errorInvalidManifest:
+            'Invalid wheels/manifest.json: expected { "wheel": "cvgen-…-py3-none-any.whl" }',
+        errorMissingWheel:
+            "Missing {path} ({status}). From repo root run: uv run cvgen build-web",
+        errorInvalidWheel:
+            "{path} is not a valid .whl (expected a zip file). Re-run: uv run cvgen build-web",
+    },
+    es: {
+        productName: "CVGen",
+        tagline:
+            "Genera CV en PDF a partir de JSON en el navegador (Pyodide). Usa Imprimir → Guardar como PDF para descargar.",
+        labelUiLanguage: "Idioma de la interfaz",
+        headingCvOutput: "Idioma del CV generado",
+        hintCvLanguage:
+            "Los títulos de sección y las fechas en la vista previa y el PDF siguen este idioma. Es independiente del idioma de la interfaz en la cabecera.",
+        labelCvLanguage: "Idioma del CV generado",
+        labelTheme: "Tema",
+        optThemeModern: "Moderno",
+        labelPersonalJson: "JSON personal",
+        labelExperienceJson: "JSON de experiencia",
+        editorHeading: "Editor",
+        editorHelp:
+            "Edita el JSON de abajo. La vista previa se ejecuta en Python en tu navegador. Sirve esta carpeta por HTTP (no file://) para poder cargar el paquete wheel.",
+        statusInitializing: "Iniciando…",
+        statusLoadingPyodide: "Cargando Pyodide…",
+        statusInstallingDeps: "Instalando pydantic, jinja2…",
+        statusLoadingManifest: "Cargando manifiesto del wheel…",
+        statusLoadingWheel: "Cargando paquete CVGen…",
+        statusReady: "Listo.",
+        statusErrorPrefix: "Error:",
+        btnRefreshPreview: "Actualizar vista previa",
+        btnPrintPdf: "Imprimir / Guardar como PDF",
+        btnImport: "Importar desde archivo JSON",
+        btnExport: "Exportar paquete JSON",
+        previewHeading: "Vista previa",
+        previewUnavailable: "Vista previa no disponible",
+        iframePreviewTitle: "Vista previa del CV",
+        optLangEn: "Inglés",
+        optLangEs: "Español",
+        optLangDe: "Alemán",
+        alertNothingToPrint: "Aún no hay nada que imprimir. Espera la vista previa o corrige los errores.",
+        alertInvalidBundle: "Paquete JSON no válido. Se esperan las claves: personal y experience.",
+        alertExportInvalid: "Introduce JSON válido en ambas áreas de texto antes de exportar.",
+        errorMissingManifest:
+            "Falta wheels/manifest.json ({status}). Ejecuta: uv run cvgen build-web",
+        errorInvalidManifest:
+            'wheels/manifest.json no válido: se espera { "wheel": "cvgen-…-py3-none-any.whl" }',
+        errorMissingWheel:
+            "Falta {path} ({status}). Desde la raíz del repo ejecuta: uv run cvgen build-web",
+        errorInvalidWheel:
+            "{path} no es un .whl válido (se espera un zip). Ejecuta de nuevo: uv run cvgen build-web",
+    },
+    de: {
+        productName: "CVGen",
+        tagline:
+            "Erzeuge professionelle CV-PDFs aus JSON im Browser (Pyodide). Zum Speichern: Drucken → Als PDF speichern.",
+        labelUiLanguage: "Oberflächensprache",
+        headingCvOutput: "Sprache des erzeugten Lebenslaufs",
+        hintCvLanguage:
+            "Überschriften und Datumsangaben in Vorschau und PDF folgen dieser Sprache. Sie ist unabhängig von der Oberflächensprache oben.",
+        labelCvLanguage: "Sprache für den erzeugten Lebenslauf",
+        labelTheme: "Design",
+        optThemeModern: "Modern",
+        labelPersonalJson: "JSON Personendaten",
+        labelExperienceJson: "JSON Berufserfahrung",
+        editorHeading: "Editor",
+        editorHelp:
+            "JSON unten bearbeiten. Die Vorschau läuft lokal mit Python im Browser. Diesen Ordner per HTTP bereitstellen (nicht file://), damit das Wheel geladen werden kann.",
+        statusInitializing: "Wird gestartet…",
+        statusLoadingPyodide: "Pyodide wird geladen…",
+        statusInstallingDeps: "pydantic, jinja2 werden installiert…",
+        statusLoadingManifest: "Wheel-Manifest wird geladen…",
+        statusLoadingWheel: "CVGen-Wheel wird geladen…",
+        statusReady: "Fertig.",
+        statusErrorPrefix: "Fehler:",
+        btnRefreshPreview: "Vorschau aktualisieren",
+        btnPrintPdf: "Drucken / Als PDF speichern",
+        btnImport: "Aus JSON-Datei importieren",
+        btnExport: "JSON-Paket exportieren",
+        previewHeading: "Vorschau",
+        previewUnavailable: "Vorschau nicht verfügbar",
+        iframePreviewTitle: "Lebenslauf-Vorschau",
+        optLangEn: "Englisch",
+        optLangEs: "Spanisch",
+        optLangDe: "Deutsch",
+        alertNothingToPrint:
+            "Noch nichts zum Drucken. Warte auf die Vorschau oder behebe Fehler.",
+        alertInvalidBundle: "Ungültiges JSON-Paket. Erwartete Schlüssel: personal und experience.",
+        alertExportInvalid: "Bitte gültiges JSON in beiden Textfeldern eingeben, bevor du exportierst.",
+        errorMissingManifest:
+            "wheels/manifest.json fehlt ({status}). Ausführen: uv run cvgen build-web",
+        errorInvalidManifest:
+            'Ungültige wheels/manifest.json: erwartet { "wheel": "cvgen-…-py3-none-any.whl" }',
+        errorMissingWheel:
+            "{path} fehlt ({status}). Im Projektroot ausführen: uv run cvgen build-web",
+        errorInvalidWheel:
+            "{path} ist kein gültiges .whl (ZIP erwartet). Erneut ausführen: uv run cvgen build-web",
+    },
+};
 
 function getById(id) {
     return document.getElementById(id);
+}
+
+function detectDefaultUiLang() {
+    try {
+        const stored = localStorage.getItem(UI_LANG_STORAGE_KEY);
+        if (stored === "en" || stored === "es" || stored === "de") {
+            return stored;
+        }
+    } catch {
+        /* private mode */
+    }
+    const nav = ((typeof navigator !== "undefined" && navigator.language) || "en").toLowerCase();
+    if (nav.startsWith("es")) {
+        return "es";
+    }
+    if (nav.startsWith("de")) {
+        return "de";
+    }
+    return "en";
+}
+
+/**
+ * @param {string} key
+ * @param {Record<string, string | number>} [vars]
+ */
+function tUi(key, vars) {
+    const table = UI_STRINGS[uiLang] || UI_STRINGS.en;
+    let s = table[key] || UI_STRINGS.en[key] || key;
+    if (vars) {
+        for (const [k, v] of Object.entries(vars)) {
+            s = s.replaceAll(`{${k}}`, String(v));
+        }
+    }
+    return s;
+}
+
+function applyUiLanguage() {
+    document.documentElement.lang = uiLang === "es" ? "es" : uiLang === "de" ? "de" : "en";
+    document.title = tUi("productName");
+
+    document.querySelectorAll("[data-i18n]").forEach((el) => {
+        const key = el.getAttribute("data-i18n");
+        if (key) {
+            el.textContent = tUi(key);
+        }
+    });
+
+    document.querySelectorAll("option[data-i18n-opt]").forEach((opt) => {
+        const key = opt.getAttribute("data-i18n-opt");
+        if (key) {
+            opt.textContent = tUi(key);
+        }
+    });
+
+    const uiSel = getById("ui-lang");
+    if (uiSel) {
+        uiSel.setAttribute("aria-label", tUi("labelUiLanguage"));
+    }
 }
 
 let pyodideInstance = null;
@@ -27,14 +228,15 @@ function setPreviewError(message) {
         .replace(/&/g, "&amp;")
         .replace(/</g, "&lt;")
         .replace(/>/g, "&gt;");
-    panel.innerHTML = `<div class="panel-error"><h3>Preview unavailable</h3><p>${esc}</p></div>`;
+    const title = tUi("previewUnavailable");
+    panel.innerHTML = `<div class="panel-error"><h3>${title}</h3><p>${esc}</p></div>`;
 }
 
 function setPreviewHtml(html) {
     const panel = getById("preview-panel");
     const iframe = document.createElement("iframe");
     iframe.className = "preview-frame";
-    iframe.title = "CV preview";
+    iframe.title = tUi("iframePreviewTitle");
     iframe.srcdoc = html;
     panel.innerHTML = "";
     panel.appendChild(iframe);
@@ -75,7 +277,7 @@ json.dumps(render_cv_preview(personal_json, experience_json, _lang, _theme))
 function printPreview() {
     const iframe = getById("preview-panel").querySelector("iframe.preview-frame");
     if (!iframe || !iframe.contentWindow) {
-        window.alert("Nothing to print yet. Wait for preview or fix errors.");
+        window.alert(tUi("alertNothingToPrint"));
         return;
     }
     iframe.contentWindow.focus();
@@ -88,48 +290,51 @@ async function initPyodide() {
     const printBtn = getById("print-button");
 
     try {
-        status.textContent = "Loading Pyodide…";
+        status.textContent = tUi("statusLoadingPyodide");
         const pyodide = await loadPyodide({ indexURL: PYODIDE_INDEX_URL });
         await pyodide.loadPackage("micropip");
 
-        status.textContent = "Installing pydantic, jinja2…";
+        status.textContent = tUi("statusInstallingDeps");
         await pyodide.runPythonAsync(`
 import micropip
 await micropip.install(["pydantic", "jinja2"])
 `);
 
-        status.textContent = "Loading wheel manifest…";
-        const manResp = await fetch("wheels/manifest.json");
+        status.textContent = tUi("statusLoadingManifest");
+        const manResp = await fetch("wheels/manifest.json", { cache: "no-store" });
         if (!manResp.ok) {
-            throw new Error(
-                `Missing wheels/manifest.json (${manResp.status}). Run: uv run cvgen build-web`,
-            );
+            throw new Error(tUi("errorMissingManifest", { status: String(manResp.status) }));
         }
         const manifest = await manResp.json();
         const wheelFile = manifest.wheel;
         if (typeof wheelFile !== "string" || !wheelFile.endsWith(".whl")) {
-            throw new Error("Invalid wheels/manifest.json: expected { \"wheel\": \"cvgen-…-py3-none-any.whl\" }");
+            throw new Error(tUi("errorInvalidManifest"));
         }
+        const cacheKey =
+            typeof manifest.package_version === "string" && manifest.package_version
+                ? manifest.package_version
+                : wheelFile;
+        const wheelUrlBusted = (relPath) => {
+            const u = new URL(relPath, window.location.href);
+            u.searchParams.set("v", cacheKey);
+            return u.href;
+        };
 
-        status.textContent = "Loading CVGen wheel…";
+        status.textContent = tUi("statusLoadingWheel");
         const wheelRel = `wheels/${wheelFile}`;
-        const probe = await fetch(wheelRel);
+        const probe = await fetch(wheelUrlBusted(wheelRel), { cache: "no-store" });
         if (!probe.ok) {
             throw new Error(
-                `Missing ${wheelRel} (${probe.status}). From repo root run: uv run cvgen build-web`,
+                tUi("errorMissingWheel", { path: wheelRel, status: String(probe.status) }),
             );
         }
         const probeBuf = await probe.arrayBuffer();
         const head = new Uint8Array(probeBuf, 0, Math.min(4, probeBuf.byteLength));
         if (head.length < 4 || head[0] !== 0x50 || head[1] !== 0x4b) {
-            throw new Error(
-                `${wheelRel} is not a valid .whl (expected a zip file). Re-run: uv run cvgen build-web`,
-            );
+            throw new Error(tUi("errorInvalidWheel", { path: wheelRel }));
         }
 
-        // Install by absolute URL so micropip loads a real zip. Path-only install after FS.writeFile
-        // can yield BadZipFile in some Pyodide/micropip builds.
-        const wheelAbsUrl = new URL(wheelRel, window.location.href).href;
+        const wheelAbsUrl = wheelUrlBusted(wheelRel);
         pyodide.globals.set("_cvgen_wheel_url_json", JSON.stringify(wheelAbsUrl));
 
         await pyodide.runPythonAsync(`
@@ -140,14 +345,14 @@ await micropip.install(_wheel_url, deps=False)
 `);
 
         pyodideInstance = pyodide;
-        status.textContent = "Ready.";
+        status.textContent = tUi("statusReady");
         previewBtn.disabled = false;
         printBtn.disabled = false;
 
         await refreshPreview();
     } catch (err) {
         const msg = err instanceof Error ? err.message : String(err);
-        status.textContent = `Error: ${msg}`;
+        status.textContent = `${tUi("statusErrorPrefix")} ${msg}`;
         setPreviewError(msg);
     }
 }
@@ -184,7 +389,7 @@ function importJsonBundle() {
             }
             triggerPreview();
         } catch {
-            window.alert("Invalid JSON bundle. Expected keys: personal and experience.");
+            window.alert(tUi("alertInvalidBundle"));
         }
     };
     reader.readAsText(file, "utf-8");
@@ -205,11 +410,28 @@ function exportJsonBundle() {
         link.click();
         URL.revokeObjectURL(link.href);
     } catch {
-        window.alert("Please provide valid JSON in both text areas before exporting.");
+        window.alert(tUi("alertExportInvalid"));
     }
 }
 
 document.addEventListener("DOMContentLoaded", () => {
+    uiLang = detectDefaultUiLang();
+    const uiLangSelect = getById("ui-lang");
+    if (uiLangSelect) {
+        uiLangSelect.value = uiLang;
+        uiLangSelect.addEventListener("change", () => {
+            const v = uiLangSelect.value;
+            uiLang = v === "es" ? "es" : v === "de" ? "de" : "en";
+            try {
+                localStorage.setItem(UI_LANG_STORAGE_KEY, uiLang);
+            } catch {
+                /* ignore */
+            }
+            applyUiLanguage();
+        });
+    }
+    applyUiLanguage();
+
     const previewButton = getById("preview-button");
     const printButton = getById("print-button");
     const importButton = getById("import-json-button");

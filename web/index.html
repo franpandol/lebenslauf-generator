@@ -10,39 +10,56 @@
 </head>
 <body>
     <header class="page-header">
-        <div class="container">
-            <h1>CVGen</h1>
-            <p>Generate polished CV PDFs from structured JSON in your browser (Pyodide). Use Print → Save as PDF for download.</p>
+        <div class="container page-header-top">
+            <div class="page-header-intro">
+                <h1 data-i18n="productName">CVGen</h1>
+                <p class="muted" data-i18n="tagline">Generate polished CV PDFs from structured JSON in your browser (Pyodide). Use Print → Save as PDF for download.</p>
+            </div>
+            <div class="ui-lang-field">
+                <label for="ui-lang" data-i18n="labelUiLanguage">Interface language</label>
+                <select id="ui-lang" name="ui-lang" aria-label="Interface language">
+                    <option value="en">English</option>
+                    <option value="es">Español</option>
+                    <option value="de">Deutsch</option>
+                </select>
+            </div>
         </div>
     </header>
 
     <main class="container">
         <section class="layout-grid">
             <section class="panel">
-                <h2>Editor</h2>
-                <p class="muted">
+                <h2 data-i18n="editorHeading">Editor</h2>
+                <p class="muted" data-i18n="editorHelp">
                     Edit JSON below. Preview runs locally via Python in the browser. Serve this folder over HTTP (not file://) so the wheel can load.
                 </p>
-                <p id="pyodide-status" class="pyodide-status" aria-live="polite">Initializing…</p>
+                <p id="pyodide-status" class="pyodide-status" aria-live="polite" data-i18n="statusInitializing">Initializing…</p>
 
                 <form id="cv-form">
-                    <div class="field-row">
-                        <label for="lang">Language</label>
-                        <select id="lang" name="lang">
-                            <option value="en" selected>English</option>
-                            <option value="es">Spanish</option>
-                        </select>
+                    <div class="cv-output-box">
+                        <h3 class="panel-subheading" data-i18n="headingCvOutput">Generated CV language</h3>
+                        <p id="hint-cv-lang-desc" class="muted hint-cv-lang" data-i18n="hintCvLanguage">
+                            Section headings and dates in the preview and printed PDF follow this language. It is separate from the interface language in the header.
+                        </p>
+                        <div class="field-row">
+                            <label for="lang" data-i18n="labelCvLanguage">Language for generated CV</label>
+                            <select id="lang" name="lang" aria-describedby="hint-cv-lang-desc">
+                                <option value="en" selected data-i18n-opt="optLangEn">English</option>
+                                <option value="es" data-i18n-opt="optLangEs">Spanish</option>
+                                <option value="de" data-i18n-opt="optLangDe">German</option>
+                            </select>
+                        </div>
                     </div>
 
                     <div class="field-row">
-                        <label for="theme">Theme</label>
+                        <label for="theme" data-i18n="labelTheme">Theme</label>
                         <select id="theme" name="theme">
-                            <option value="modern" selected>Modern</option>
+                            <option value="modern" selected data-i18n-opt="optThemeModern">Modern</option>
                         </select>
                     </div>
 
                     <div class="field-row">
-                        <label for="personal_json">Personal JSON</label>
+                        <label for="personal_json" data-i18n="labelPersonalJson">Personal JSON</label>
                         <textarea id="personal_json" name="personal_json" rows="14">{
   "full_name": "Jane Doe",
   "title": "Senior Backend Engineer",
@@ -62,7 +79,7 @@
                     </div>
 
                     <div class="field-row">
-                        <label for="experience_json">Experience JSON</label>
+                        <label for="experience_json" data-i18n="labelExperienceJson">Experience JSON</label>
                         <textarea id="experience_json" name="experience_json" rows="18">{
   "experiences": [
     {
@@ -109,20 +126,20 @@
                     </div>
 
                     <div class="actions">
-                        <button type="button" class="secondary" id="preview-button" disabled>Refresh preview</button>
-                        <button type="button" id="print-button" disabled>Print / Save as PDF</button>
+                        <button type="button" class="secondary" id="preview-button" disabled data-i18n="btnRefreshPreview">Refresh preview</button>
+                        <button type="button" id="print-button" disabled data-i18n="btnPrintPdf">Print / Save as PDF</button>
                     </div>
                 </form>
 
                 <div class="actions">
                     <input id="json-file-input" type="file" accept="application/json">
-                    <button type="button" class="secondary" id="import-json-button">Import from JSON file</button>
-                    <button type="button" class="secondary" id="export-json-button">Export JSON bundle</button>
+                    <button type="button" class="secondary" id="import-json-button" data-i18n="btnImport">Import from JSON file</button>
+                    <button type="button" class="secondary" id="export-json-button" data-i18n="btnExport">Export JSON bundle</button>
                 </div>
             </section>
 
             <section class="panel preview-panel">
-                <h2>Live Preview</h2>
+                <h2 data-i18n="previewHeading">Live Preview</h2>
                 <div id="preview-panel"></div>
             </section>
         </section>

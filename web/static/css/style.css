@@ -56,6 +56,49 @@ body {
     color: var(--muted);
 }
 
+.page-header-top {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 1rem;
+}
+
+.page-header-intro {
+    flex: 1;
+    min-width: 12rem;
+}
+
+.ui-lang-field {
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+    font-size: 0.9rem;
+}
+
+.ui-lang-field select {
+    min-width: 10rem;
+}
+
+.panel-subheading {
+    font-size: 1rem;
+    font-weight: 600;
+    margin: 0 0 0.35rem;
+    color: var(--text);
+}
+
+.cv-output-box {
+    margin-bottom: 1.25rem;
+    padding-bottom: 1rem;
+    border-bottom: 1px solid var(--surface-border);
+}
+
+.hint-cv-lang {
+    font-size: 0.9rem;
+    margin: 0 0 0.85rem;
+    line-height: 1.45;
+}
+
 .layout-grid {
     display: grid;
     grid-template-columns: 1fr 1fr;
