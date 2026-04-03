@@ -20,7 +20,10 @@ def test_sync_wheel_to_web_copies_and_manifest(tmp_path: Path) -> None:
     assert dest.read_bytes() == b"PK\x03\x04fake"
     manifest = tmp_path / "web" / "wheels" / "manifest.json"
     data = json.loads(manifest.read_text(encoding="utf-8"))
-    assert data == {"wheel": "cvgen-9.9.9-py3-none-any.whl"}
+    assert data == {
+        "wheel": "cvgen-9.9.9-py3-none-any.whl",
+        "package_version": "9.9.9",
+    }
 
 
 def test_sync_wheel_to_web_no_wheel(tmp_path: Path) -> None:

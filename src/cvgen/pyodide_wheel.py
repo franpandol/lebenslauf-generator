@@ -3,8 +3,16 @@
 from __future__ import annotations
 
 import json
+import re
 import shutil
 from pathlib import Path
+
+_WHEEL_SEMVER_RE = re.compile(r"^cvgen-(\d+\.\d+\.\d+)-py3-none-any\.whl$")
+
+
+def _package_version_from_wheel_filename(filename: str) -> str:
+    m = _WHEEL_SEMVER_RE.match(filename)
+    return m.group(1) if m else "0.0.0"
 
 
 class NoWheelError(FileNotFoundError):
@@ -34,8 +42,13 @@ def sync_wheel_to_web(repo_root: Path) -> Path:
     dest = dest_dir / chosen.name
     shutil.copy(chosen, dest)
     manifest = dest_dir / "manifest.json"
+    pkg_ver = _package_version_from_wheel_filename(chosen.name)
     manifest.write_text(
-        json.dumps({"wheel": chosen.name}, indent=2) + "\n",
+        json.dumps(
+            {"wheel": chosen.name, "package_version": pkg_ver},
+            indent=2,
+        )
+        + "\n",
         encoding="utf-8",
     )
     return dest

@@ -1,7 +1,10 @@
 """Browser/Pyodide entry points (no FastAPI)."""
 
+from typing import cast
+
 from pydantic import ValidationError
 
+from cvgen.i18n import Language
 from cvgen.renderer import RenderError, render_html
 from cvgen.web.schemas import WebFormPayload
 
@@ -17,7 +20,7 @@ def render_cv_preview(
     Args:
         personal_json: Raw personal JSON string
         experience_json: Raw experience JSON string
-        lang: Language code (en or es)
+        lang: Language code for CV labels (en, es, or de)
         theme: Theme name (only modern is supported)
 
     Returns:
@@ -35,7 +38,7 @@ def render_cv_preview(
         preview_html = render_html(
             personal=personal,
             experience=experience,
-            lang=payload.lang,
+            lang=cast(Language, payload.lang),
         )
     except (ValueError, ValidationError, RenderError) as exc:
         return {"preview_html": "", "error": str(exc)}

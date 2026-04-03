@@ -4,7 +4,7 @@ import json
 
 from pydantic import BaseModel, Field, ValidationError, field_validator
 
-from cvgen.i18n import Language
+from cvgen.i18n import CV_OUTPUT_LANG_CODES
 from cvgen.models import Experience, Personal
 
 
@@ -13,8 +13,18 @@ class WebFormPayload(BaseModel):
 
     personal_json: str = Field(min_length=2)
     experience_json: str = Field(min_length=2)
-    lang: Language = "en"
+    # Use ``str`` (not ``Language``) so Pyodide/Pydantic never applies a narrowed Literal schema.
+    lang: str = "en"
     theme: str = "modern"
+
+    @field_validator("lang")
+    @classmethod
+    def validate_lang(cls, value: str) -> str:
+        """Accept en/es/de without relying on Pydantic ``Literal`` schema (Pyodide-safe)."""
+        if value not in CV_OUTPUT_LANG_CODES:
+            allowed = ", ".join(sorted(CV_OUTPUT_LANG_CODES))
+            raise ValueError(f"lang must be one of: {allowed}")
+        return value
 
     @field_validator("theme")
     @classmethod

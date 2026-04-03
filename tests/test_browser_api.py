@@ -26,6 +26,20 @@ def test_render_cv_preview_success():
     assert "Jane Doe" in result["preview_html"]
 
 
+def test_render_cv_preview_german():
+    """German CV language is accepted (must match WebFormPayload / Language)."""
+    result = render_cv_preview(
+        _valid_personal(),
+        _valid_experience(),
+        "de",
+        "modern",
+    )
+
+    assert result["error"] is None
+    assert result["preview_html"]
+    assert "Jane Doe" in result["preview_html"]
+
+
 def test_render_cv_preview_invalid_json():
     """Malformed JSON returns an error."""
     result = render_cv_preview(
