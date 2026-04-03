@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""Copy the latest cvgen wheel from dist/ into web/wheels/ for the Pyodide UI.
+"""Copy the latest lebgen wheel from dist/ into web/wheels/ for the Pyodide UI.
 
-Prefer ``uv run cvgen build-web`` to run ``uv build`` and sync in one step.
+Prefer ``uv run lebgen build-web`` to run ``uv build`` and sync in one step.
 """
 
 from __future__ import annotations
@@ -9,7 +9,7 @@ from __future__ import annotations
 import sys
 from pathlib import Path
 
-from cvgen.pyodide_wheel import NoWheelError, sync_wheel_to_web
+from lebgen.pyodide_wheel import NoWheelError, sync_wheel_to_web
 
 
 def main() -> None:

@@ -5,7 +5,7 @@ from pathlib import Path
 
 from pydantic import ValidationError
 
-from cvgen.models import Experience, Personal
+from lebgen.models import Experience, Personal
 
 
 class CVDataError(Exception):

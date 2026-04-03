@@ -3,7 +3,7 @@
 import pytest
 from pydantic import ValidationError
 
-from cvgen.web.schemas import WebFormPayload
+from lebgen.web.schemas import WebFormPayload
 
 
 def test_web_form_payload_accepts_german_lang() -> None:

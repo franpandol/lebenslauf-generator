@@ -5,7 +5,7 @@ from pathlib import Path
 
 import pytest
 
-from cvgen.loader import CVDataError, load_experience, load_personal
+from lebgen.loader import CVDataError, load_experience, load_personal
 
 
 @pytest.fixture

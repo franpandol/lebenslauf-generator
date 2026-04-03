@@ -7,16 +7,16 @@ from pathlib import Path
 
 import pytest
 
-from cvgen.models import Contact, Experience, ExperienceItem, Personal, Skills
-from cvgen.renderer import RenderError, render_html, render_pdf, render_pdf_bytes
+from lebgen.models import Contact, Experience, ExperienceItem, Personal, Skills
+from lebgen.renderer import RenderError, render_html, render_pdf, render_pdf_bytes
 
 
 def test_weasyprint_lazy_import():
     """WeasyPrint is not loaded until PDF APIs run (isolated interpreter)."""
     script = """
 import sys
-from cvgen.models import Contact, Experience, Personal, Skills
-from cvgen.renderer import render_html
+from lebgen.models import Contact, Experience, Personal, Skills
+from lebgen.renderer import render_html
 
 assert "weasyprint" not in sys.modules
 personal = Personal(full_name="A", contact=Contact(email="a@b.co"))

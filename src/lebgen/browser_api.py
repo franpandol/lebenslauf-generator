@@ -4,9 +4,9 @@ from typing import cast
 
 from pydantic import ValidationError
 
-from cvgen.i18n import Language
-from cvgen.renderer import RenderError, render_html
-from cvgen.web.schemas import WebFormPayload
+from lebgen.i18n import Language
+from lebgen.renderer import RenderError, render_html
+from lebgen.web.schemas import WebFormPayload
 
 
 def render_cv_preview(

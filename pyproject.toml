@@ -1,14 +1,14 @@
 [project]
-name = "cvgen"
+name = "lebgen"
 version = "0.1.1"
-description = "Professional CV/Resume PDF generator with themes and i18n support"
+description = "LebGen — Lebenslauf/CV PDF generator (JSON, themes, en/es/de). Repo: lebenslauf-generator."
 readme = "README.md"
 requires-python = ">=3.12"
 authors = [
     {name = "Francisco Pandol", email = "pandol.francisco@gmail.com"}
 ]
 license = {text = "MIT"}
-keywords = ["cv", "resume", "pdf", "generator", "weasyprint", "jinja2"]
+keywords = ["lebenslauf", "cv", "resume", "pdf", "generator", "weasyprint", "jinja2"]
 classifiers = [
     "Development Status :: 4 - Beta",
     "Intended Audience :: Developers",
@@ -34,14 +34,14 @@ dev = [
 ]
 
 [project.scripts]
-cvgen = "cvgen.cli:app"
+lebgen = "lebgen.cli:app"
 
 [build-system]
 requires = ["hatchling"]
 build-backend = "hatchling.build"
 
 [tool.hatch.build.targets.wheel]
-packages = ["src/cvgen"]
+packages = ["src/lebgen"]
 
 [tool.ruff]
 line-length = 100
@@ -66,14 +66,14 @@ ignore = [
 ]
 
 [tool.ruff.lint.isort]
-known-first-party = ["cvgen"]
+known-first-party = ["lebgen"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 python_files = "test_*.py"
 python_classes = "Test*"
 python_functions = "test_*"
-addopts = "--cov=src/cvgen --cov-report=term-missing --cov-report=html"
+addopts = "--cov=src/lebgen --cov-report=term-missing --cov-report=html"
 
 [tool.coverage.run]
 source = ["src"]

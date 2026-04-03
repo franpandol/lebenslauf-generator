@@ -5,9 +5,9 @@ from pathlib import Path
 
 from jinja2 import Environment, FileSystemLoader
 
-from cvgen.i18n import Language, get_all_translations
-from cvgen.models import Experience, Personal
-from cvgen.theming import get_styles, get_templates_dir
+from lebgen.i18n import Language, get_all_translations
+from lebgen.models import Experience, Personal
+from lebgen.theming import get_styles, get_templates_dir
 
 
 class RenderError(Exception):

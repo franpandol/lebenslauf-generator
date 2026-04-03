@@ -7,7 +7,7 @@ import re
 import shutil
 from pathlib import Path
 
-_WHEEL_SEMVER_RE = re.compile(r"^cvgen-(\d+\.\d+\.\d+)-py3-none-any\.whl$")
+_WHEEL_SEMVER_RE = re.compile(r"^lebgen-(\d+\.\d+\.\d+)-py3-none-any\.whl$")
 
 
 def _package_version_from_wheel_filename(filename: str) -> str:
@@ -16,11 +16,11 @@ def _package_version_from_wheel_filename(filename: str) -> str:
 
 
 class NoWheelError(FileNotFoundError):
-    """Raised when ``dist/`` has no matching cvgen wheel."""
+    """Raised when ``dist/`` has no matching lebgen wheel."""
 
 
 def sync_wheel_to_web(repo_root: Path) -> Path:
-    """Copy the latest ``cvgen-*-py3-none-any.whl`` from ``dist/`` into ``web/wheels/`` and write ``manifest.json``.
+    """Copy the latest ``lebgen-*-py3-none-any.whl`` from ``dist/`` into ``web/wheels/`` and write ``manifest.json``.
 
     Args:
         repo_root: Repository root (directory containing ``dist/`` and ``web/``).
@@ -32,7 +32,7 @@ def sync_wheel_to_web(repo_root: Path) -> Path:
         NoWheelError: If no matching wheel exists under ``dist/``.
     """
     dist_dir = repo_root / "dist"
-    whls = sorted(dist_dir.glob("cvgen-*-py3-none-any.whl"))
+    whls = sorted(dist_dir.glob("lebgen-*-py3-none-any.whl"))
     if not whls:
         raise NoWheelError("No wheel found in dist/. Run: uv build")
 

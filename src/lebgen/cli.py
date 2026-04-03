@@ -1,4 +1,4 @@
-"""Command-line interface for CVGen."""
+"""Command-line interface for LebGen."""
 
 import shutil
 import subprocess
@@ -8,14 +8,14 @@ import typer
 from rich.console import Console
 from rich.panel import Panel
 
-from cvgen.i18n import Language
-from cvgen.loader import CVDataError, load_experience, load_personal
-from cvgen.pyodide_wheel import NoWheelError, sync_wheel_to_web
-from cvgen.renderer import RenderError, render_html, render_pdf
+from lebgen.i18n import Language
+from lebgen.loader import CVDataError, load_experience, load_personal
+from lebgen.pyodide_wheel import NoWheelError, sync_wheel_to_web
+from lebgen.renderer import RenderError, render_html, render_pdf
 
 app = typer.Typer(
-    name="cvgen",
-    help="Professional CV/Resume PDF generator with i18n support",
+    name="lebgen",
+    help="LebGen — Lebenslauf/CV PDF generator (JSON, themes, en/es/de)",
     add_completion=False,
 )
 console = Console()
@@ -64,7 +64,7 @@ def build(
     """Build a CV PDF from JSON data files.
 
     Example:
-        cvgen build --personal data/personal.json --experience data/experience.json
+        lebgen build --personal data/personal.json --experience data/experience.json
                     --lang es --out CV_Sample.pdf
     """
     try:
@@ -142,9 +142,9 @@ def build_web() -> None:
 @app.command()
 def version() -> None:
     """Show version information."""
-    from cvgen import __version__
+    from lebgen import __version__
 
-    console.print(f"[bold]cvgen[/bold] version [cyan]{__version__}[/cyan]")
+    console.print(f"[bold]lebgen[/bold] version [cyan]{__version__}[/cyan]")
 
 
 if __name__ == "__main__":

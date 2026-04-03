@@ -5,7 +5,7 @@ from datetime import date
 import pytest
 from pydantic import ValidationError
 
-from cvgen.models import (
+from lebgen.models import (
     Contact,
     EducationItem,
     Experience,

@@ -1,6 +1,6 @@
 """Tests for Pyodide/browser preview API."""
 
-from cvgen.browser_api import render_cv_preview
+from lebgen.browser_api import render_cv_preview
 
 
 def _valid_personal() -> str:

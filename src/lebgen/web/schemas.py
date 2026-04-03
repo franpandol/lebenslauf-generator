@@ -4,8 +4,8 @@ import json
 
 from pydantic import BaseModel, Field, ValidationError, field_validator
 
-from cvgen.i18n import CV_OUTPUT_LANG_CODES
-from cvgen.models import Experience, Personal
+from lebgen.i18n import CV_OUTPUT_LANG_CODES
+from lebgen.models import Experience, Personal
 
 
 class WebFormPayload(BaseModel):
