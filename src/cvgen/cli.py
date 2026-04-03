@@ -47,7 +47,7 @@ def build(
         "en",
         "--lang",
         "-l",
-        help="Language for labels (es, en)",
+        help="Language for labels (en, es, de)",
     ),
     out: Path = typer.Option(
         ...,

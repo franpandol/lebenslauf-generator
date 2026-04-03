@@ -3,7 +3,10 @@
 from typing import Literal
 
 # Type alias for supported languages
-Language = Literal["es", "en"]
+Language = Literal["en", "es", "de"]
+
+# Allowed ``lang`` values for forms / CLI (single source for validation)
+CV_OUTPUT_LANG_CODES: frozenset[str] = frozenset({"en", "es", "de"})
 
 # Translation dictionaries
 _TRANSLATIONS: dict[str, dict[str, str]] = {
@@ -67,6 +70,30 @@ _TRANSLATIONS: dict[str, dict[str, str]] = {
         "email": "Email",
         "phone": "Phone",
     },
+    "de": {
+        "experience": "Berufserfahrung",
+        "education": "Ausbildung",
+        "projects": "Projekte",
+        "skills": "Kompetenzen",
+        "contact": "Kontakt",
+        "languages": "Programmiersprachen",
+        "frameworks": "Frameworks",
+        "databases": "Datenbanken",
+        "cloud": "Cloud & Infrastruktur",
+        "tools": "Tools",
+        "soft_skills": "Soziale Kompetenzen",
+        "technologies": "Technologien",
+        "achievements": "Erfolge",
+        "highlights": "Highlights",
+        "location": "Standort",
+        "present": "Aktuell",
+        "current": "Aktuell",
+        "repository": "Repository",
+        "demo": "Demo",
+        "website": "Website",
+        "email": "E-Mail",
+        "phone": "Telefon",
+    },
 }
 
 
@@ -74,7 +101,7 @@ def t(lang: Language, key: str) -> str:
     """Translate a key to the specified language.
 
     Args:
-        lang: Target language code (es, en)
+        lang: Target language code (en, es, de)
         key: Translation key
 
     Returns:

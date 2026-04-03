@@ -91,6 +91,38 @@ def test_render_html_en(sample_personal, sample_experience):
     assert 'class="modern"' in html
 
 
+def test_render_html_de(sample_personal, sample_experience):
+    """Test HTML rendering in German (section labels and current role)."""
+    html = render_html(sample_personal, sample_experience, "de")
+
+    assert "John Doe" in html
+    assert "Berufserfahrung" in html
+    assert "Aktuell" in html
+    assert "Acme Corp" in html
+
+
+def test_render_html_de_german_month_abbreviations(sample_personal):
+    """German date formatting uses locale-specific month abbreviations."""
+    experience = Experience(
+        experiences=[
+            ExperienceItem(
+                role="Engineer",
+                company="Acme",
+                start=date(2020, 3, 1),
+                end=date(2021, 5, 1),
+                current=False,
+                achievements=[],
+                tech=[],
+            )
+        ],
+        skills=Skills(),
+    )
+    html = render_html(sample_personal, experience, "de")
+
+    assert "Mär 2020" in html
+    assert "Mai 2021" in html
+
+
 def test_render_html_includes_css(sample_personal, sample_experience):
     """Test that rendered HTML includes CSS styles."""
     html = render_html(sample_personal, sample_experience, "es")

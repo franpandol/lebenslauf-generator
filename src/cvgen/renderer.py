@@ -22,12 +22,15 @@ def _format_date(d: date | None, lang: Language) -> str:
         lang: Language for formatting
 
     Returns:
-        Formatted date string or "Present"/"Presente"
+        Formatted date string or the localized "present" equivalent
     """
     if d is None:
-        return "Present" if lang == "en" else "Presente"
+        if lang == "en":
+            return "Present"
+        if lang == "de":
+            return "Aktuell"
+        return "Presente"
 
-    # Format as "Month YYYY" in the appropriate language
     months_es = [
         "Ene",
         "Feb",
@@ -56,8 +59,27 @@ def _format_date(d: date | None, lang: Language) -> str:
         "Nov",
         "Dec",
     ]
+    months_de = [
+        "Jan",
+        "Feb",
+        "Mär",
+        "Apr",
+        "Mai",
+        "Jun",
+        "Jul",
+        "Aug",
+        "Sep",
+        "Okt",
+        "Nov",
+        "Dez",
+    ]
 
-    months = months_en if lang == "en" else months_es
+    if lang == "en":
+        months = months_en
+    elif lang == "de":
+        months = months_de
+    else:
+        months = months_es
     return f"{months[d.month - 1]} {d.year}"
 
 
@@ -71,7 +93,7 @@ def render_html(
     Args:
         personal: Personal information
         experience: Experience data (work, education, projects, skills)
-        lang: Language for labels (es, en)
+        lang: Language for labels (en, es, de)
 
     Returns:
         Rendered HTML string
