@@ -64,8 +64,8 @@
                         </div>
                     </section>
 
-                    <section class="form-block form-block--json" aria-labelledby="json-editors-label">
-                        <h3 id="json-editors-label" class="block-title" data-i18n="labelJsonEditors">JSON editors</h3>
+                    <section class="form-block form-block--json" aria-labelledby="json-editor-label">
+                        <h3 id="json-editor-label" class="block-title" data-i18n="labelJsonEditors">CV JSON</h3>
 
                         <details class="format-help">
                             <summary class="format-help-summary">
@@ -78,11 +78,28 @@
                             </summary>
                             <div class="format-help-panel">
                                 <p class="format-help-lead" data-i18n="formatHelpLead">
-                                    Dos objetos JSON: identidad y contacto en el editor izquierdo; experiencia laboral, formación y habilidades en el derecho. Las fechas van en formato ISO AAAA-MM-DD. Si algo no encaja con el esquema, la vista previa mostrará el error de validación.
+                                    Un solo objeto JSON con personal, experiences, education y skills. Las fechas van en formato ISO AAAA-MM-DD. Si algo no encaja con el esquema, la vista previa mostrará el error de validación.
                                 </p>
+                                <div class="format-help-overview">
+                                    <h4 class="format-help-subtitle" data-i18n="formatHelpOverviewTitle">Estructura del documento</h4>
+                                    <p class="format-help-overview-p" data-i18n="formatHelpOverviewP1">
+                                        Un solo objeto raíz con las claves personal, experiences, education y skills. No uses una clave experience anidada.
+                                    </p>
+                                    <p class="format-help-overview-p" data-i18n="formatHelpOverviewP2">
+                                        Las URLs deben ser válidas con https://. Las fechas son cadenas "YYYY-MM-DD". Los valores de platform en socials están restringidos a una lista fija (ver abajo).
+                                    </p>
+                                    <p class="format-help-overview-p" data-i18n="formatHelpOverviewP3">
+                                        La vista previa valida con el mismo esquema que la CLI de LebGen: si falta un campo obligatorio o un tipo no coincide, verás el mensaje de error en la previsualización.
+                                    </p>
+                                    <ul class="format-help-tips">
+                                        <li><span data-i18n="formatHelpTipLi1">Importar / exportar guarda lang y theme junto al documento; el editor muestra solo el CV (personal, experiences, education, skills).</span></li>
+                                        <li><span data-i18n="formatHelpTipLi2">Para puestos actuales suele usarse "current": true y se omite "end"; para puestos cerrados, indica "end" y "current": false.</span></li>
+                                        <li><span data-i18n="formatHelpTipLi3">skills es un objeto con seis arrays de cadenas; si una categoría no aplica, usa [].</span></li>
+                                    </ul>
+                                </div>
                                 <div class="format-help-grid">
                                     <section class="format-help-card" aria-labelledby="format-help-personal-title">
-                                        <h4 id="format-help-personal-title" class="format-help-card-title" data-i18n="formatHelpPersonalTitle">JSON personal</h4>
+                                        <h4 id="format-help-personal-title" class="format-help-card-title" data-i18n="formatHelpPersonalTitle">Clave personal</h4>
                                         <ul class="format-help-list">
                                             <li><span data-i18n="formatHelpPersonalLi1">full_name (texto) es obligatorio.</span></li>
                                             <li><span data-i18n="formatHelpPersonalLi2">title y summary son opcionales (texto).</span></li>
@@ -96,7 +113,7 @@
                                         </p>
                                     </section>
                                     <section class="format-help-card" aria-labelledby="format-help-exp-title">
-                                        <h4 id="format-help-exp-title" class="format-help-card-title" data-i18n="formatHelpExperienceTitle">JSON de experiencia</h4>
+                                        <h4 id="format-help-exp-title" class="format-help-card-title" data-i18n="formatHelpExperienceTitle">Claves experiences, education, skills</h4>
                                         <ul class="format-help-list">
                                             <li><span data-i18n="formatHelpExperienceLi1">experiences: lista de puestos con role, company, start y normalmente current (true/false). Usa end solo si no es el puesto actual.</span></li>
                                             <li><span data-i18n="formatHelpExperienceLi2">Por puesto, opcionales: location, summary, achievements (textos), tech (textos), projects (cada uno con name, description; repo y link como URLs https).</span></li>
@@ -108,29 +125,54 @@
                             </div>
                         </details>
 
-                        <div class="json-grid">
-                            <div class="json-pane">
-                                <label class="field-label" for="personal_json" data-i18n="labelPersonalJson">Personal JSON</label>
-                                <textarea id="personal_json" name="personal_json" class="input-control input-control--code" rows="14" spellcheck="false">{
-  "full_name": "Jane Doe",
-  "title": "Senior Backend Engineer",
-  "summary": "Backend engineer focused on scalable APIs, distributed systems, and developer experience.",
-  "contact": {
-    "email": "jane.doe@example.com",
-    "phone": "+1 555 010 2345",
-    "location": "Austin, TX, USA",
-    "website": "https://janedoe.dev",
-    "socials": [
-      { "platform": "Github", "url": "https://github.com/janedoe" },
-      { "platform": "Linkedin", "url": "https://www.linkedin.com/in/janedoe" },
-      { "platform": "Website", "url": "https://janedoe.dev" }
-    ]
-  }
-}</textarea>
+                        <details class="format-help format-help--prompt">
+                            <summary class="format-help-summary">
+                                <span class="format-help-summary-inner">
+                                    <span class="format-help-icon format-help-icon--prompt" aria-hidden="true">
+                                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9L12 3z"/><path d="M12 12l8-4.5M12 12v9M12 12L4 7.5"/></svg>
+                                    </span>
+                                    <span data-i18n="cvPromptSummary">Prompt para convertir tu CV a JSON</span>
+                                </span>
+                            </summary>
+                            <div class="format-help-panel">
+                                <p class="format-help-lead format-help-lead--tight" data-i18n="cvPromptIntro">
+                                    Copia el texto siguiente y pégalo en un asistente de IA (ChatGPT, Claude, etc.). Luego pega tu CV en bruto en el mismo chat. Pide un único objeto JSON con personal, experiences, education y skills.
+                                </p>
+                                <div class="cv-prompt-toolbar">
+                                    <button type="button" class="btn btn-secondary" id="copy-cv-prompt-button" data-i18n="btnCopyCvPrompt">Copiar prompt</button>
+                                    <span class="cv-prompt-toolbar-hint muted" id="copy-cv-prompt-feedback" aria-live="polite"></span>
+                                </div>
+                                <label class="sr-only" for="cv-prompt-textarea" data-i18n="cvPromptTextareaLabel">Texto del prompt para copiar</label>
+                                <textarea
+                                    id="cv-prompt-textarea"
+                                    class="input-control input-control--code cv-prompt-textarea"
+                                    readonly
+                                    rows="16"
+                                    spellcheck="false"
+                                    aria-readonly="true"
+                                ></textarea>
                             </div>
-                            <div class="json-pane">
-                                <label class="field-label" for="experience_json" data-i18n="labelExperienceJson">Experience JSON</label>
-                                <textarea id="experience_json" name="experience_json" class="input-control input-control--code" rows="18" spellcheck="false">{
+                        </details>
+
+                        <div class="cv-json-editor json-pane">
+                            <label class="field-label" for="cv_json" data-i18n="labelCvJson">Documento CV (JSON)</label>
+                            <textarea id="cv_json" name="cv_json" class="input-control input-control--code" rows="28" spellcheck="false">{
+  "personal": {
+    "full_name": "Jane Doe",
+    "title": "Senior Backend Engineer",
+    "summary": "Backend engineer focused on scalable APIs, distributed systems, and developer experience.",
+    "contact": {
+      "email": "jane.doe@example.com",
+      "phone": "+1 555 010 2345",
+      "location": "Austin, TX, USA",
+      "website": "https://janedoe.dev",
+      "socials": [
+        { "platform": "Github", "url": "https://github.com/janedoe" },
+        { "platform": "Linkedin", "url": "https://www.linkedin.com/in/janedoe" },
+        { "platform": "Website", "url": "https://janedoe.dev" }
+      ]
+    }
+  },
   "experiences": [
     {
       "role": "Senior Backend Engineer",
@@ -173,7 +215,6 @@
     "soft_skills": ["Technical leadership", "System design", "Mentoring"]
   }
 }</textarea>
-                            </div>
                         </div>
                     </section>
 
