@@ -1,0 +1,331 @@
+/* Modern Theme - Contemporary Professional Design */
+
+/* Color Palette */
+:root {
+    --modern-primary: #2563eb;
+    --modern-primary-dark: #1e40af;
+    --modern-secondary: #0ea5e9;
+    --modern-accent: #3b82f6;
+    --modern-text-primary: #1f2937;
+    --modern-text-secondary: #4b5563;
+    --modern-text-muted: #6b7280;
+    --modern-bg-light: #f8fafc;
+    --modern-bg-card: #ffffff;
+    --modern-border: #e5e7eb;
+    --modern-border-accent: #3b82f6;
+}
+
+body.modern {
+    color: var(--modern-text-primary);
+    background: white;
+}
+
+/* Personal Info Section - Clean Header */
+.personal-info {
+    margin-bottom: 1em;
+    padding-bottom: 0.8em;
+    border-bottom: 1pt solid var(--modern-primary);
+    page-break-inside: avoid;
+}
+
+.personal-info-content {
+    max-width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 2em;
+}
+
+.personal-name-title {
+    flex: 1;
+    min-width: 0;
+}
+
+.name {
+    color: var(--modern-text-primary);
+    font-size: 24pt;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    margin-bottom: 0.2em;
+}
+
+.title {
+    color: var(--modern-primary);
+    font-size: 11pt;
+    font-weight: 500;
+    letter-spacing: 0.01em;
+    margin-top: 0.2em;
+}
+
+/* Contact Info Section */
+.contact-info {
+    display: flex;
+    flex-direction: column;
+    gap: 0.3em;
+    font-size: 8.5pt;
+    flex-shrink: 0;
+    text-align: right;
+    min-width: fit-content;
+}
+
+.contact-row {
+    display: flex;
+    align-items: baseline;
+    gap: 0.4em;
+    justify-content: flex-end;
+    white-space: nowrap;
+}
+
+.contact-label {
+    color: var(--modern-text-muted);
+    font-weight: 600;
+    flex-shrink: 0;
+    min-width: fit-content;
+}
+
+.contact-value {
+    color: var(--modern-text-secondary);
+    white-space: nowrap;
+}
+
+.contact-link {
+    color: var(--modern-primary);
+    text-decoration: none;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    max-width: 100%;
+}
+
+.contact-link:hover {
+    text-decoration: underline;
+}
+
+/* Summary Section */
+.summary-section {
+    padding: 0.5em 0 0.5em 1em;
+    margin: 0 0 1em 0;
+    border-left: 3pt solid var(--modern-border-accent);
+    page-break-inside: avoid;
+}
+
+.summary {
+    font-size: 9.5pt;
+    line-height: 1.5;
+    color: var(--modern-text-secondary);
+    margin: 0;
+}
+
+/* Section Styling */
+.modern .section {
+    margin-bottom: 1.2em;
+}
+
+.modern .section-title {
+    color: var(--modern-primary-dark);
+    font-size: 13pt;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    margin-bottom: 0.6em;
+    padding-bottom: 0.3em;
+    position: relative;
+}
+
+.modern .section-title::after {
+    content: '';
+    position: absolute;
+    bottom: -2pt;
+    left: 0;
+    width: 3em;
+    height: 2pt;
+    background: var(--modern-secondary);
+}
+
+/* Entry Blocks */
+.modern .entry {
+    padding: 0;
+    margin-bottom: 0.9em;
+    border-left: 2pt solid var(--modern-primary);
+    padding-left: 0.8em;
+}
+
+.modern .entry-header {
+    margin-bottom: 0.3em;
+}
+
+.modern .entry-title {
+    color: var(--modern-primary-dark);
+    font-size: 12pt;
+    font-weight: 700;
+}
+
+.modern .entry-date {
+    color: var(--modern-text-muted);
+    font-size: 9pt;
+    font-weight: 500;
+}
+
+.modern .entry-subtitle {
+    margin-bottom: 0.5em;
+    display: flex;
+    gap: 0.6em;
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+.modern .company {
+    color: var(--modern-text-primary);
+    font-weight: 700;
+    font-size: 12pt;
+}
+
+.modern .project-separator {
+    color: var(--modern-text-muted);
+    font-weight: 400;
+}
+
+.modern .location {
+    color: var(--modern-text-muted);
+    font-size: 9pt;
+    font-style: normal;
+}
+
+.modern .location::before {
+    content: '•';
+    margin-right: 0.6em;
+    color: var(--modern-border);
+}
+
+/* Entry Summary */
+.modern .entry-summary {
+    margin: 0.5em 0;
+    color: var(--modern-text-secondary);
+    font-size: 9.5pt;
+    line-height: 1.5;
+}
+
+/* Achievements and Highlights */
+.modern .achievements,
+.modern .highlights {
+    margin: 0.5em 0 0.5em 0;
+    padding-left: 1.2em;
+}
+
+.modern .achievements li,
+.modern .highlights li {
+    color: var(--modern-text-secondary);
+    margin: 0.3em 0;
+    position: relative;
+}
+
+.modern .achievements li::marker,
+.modern .highlights li::marker {
+    color: var(--modern-accent);
+    font-weight: bold;
+}
+
+/* Tech Tags */
+.modern .tech-tags {
+    margin-top: 0.5em;
+    padding-top: 0.4em;
+    border-top: 1px solid var(--modern-border);
+}
+
+.modern .tech-label {
+    color: var(--modern-text-secondary);
+    font-size: 8.5pt;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+}
+
+.modern .tech-tag {
+    display: inline-block;
+    padding: 0.2em 0.6em;
+    margin: 0.2em 0.3em 0.2em 0;
+    background: linear-gradient(135deg, #eff6ff 0%, #dbeafe 100%);
+    color: var(--modern-primary-dark);
+    border-radius: 12pt;
+    font-size: 8pt;
+    font-weight: 500;
+    border: 1px solid #bfdbfe;
+}
+
+/* Projects within Experience */
+.modern .projects-wrapper {
+    margin-top: 0.6em;
+    padding: 0.5em 0;
+}
+
+.modern .projects-title {
+    color: var(--modern-primary);
+    font-size: 9.5pt;
+    font-weight: 600;
+    margin-bottom: 0.5em;
+    text-transform: uppercase;
+    letter-spacing: 0.02em;
+}
+
+.modern .project-item {
+    margin-bottom: 0.4em;
+}
+
+.modern .project-item:last-child {
+    margin-bottom: 0;
+}
+
+.modern .project-header {
+    display: flex;
+    flex-direction: column;
+    gap: 0.2em;
+}
+
+.modern .project-name {
+    color: var(--modern-primary-dark);
+    font-weight: 600;
+    font-size: 9pt;
+}
+
+.modern .project-desc {
+    color: var(--modern-text-secondary);
+    font-size: 8.5pt;
+    line-height: 1.4;
+}
+
+/* Links */
+.modern a {
+    color: var(--modern-primary);
+    text-decoration: none;
+    border-bottom: 1px solid transparent;
+    transition: border-color 0.2s ease;
+}
+
+.modern a:not(.contact-link):hover {
+    border-bottom-color: var(--modern-primary);
+}
+
+/* Print Optimization */
+@media print {
+    body.modern {
+        background: white;
+    }
+
+    .modern .tech-tag {
+        background: #eff6ff;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+    }
+}
+
+/* Page Break Control */
+.modern .entry,
+.modern .project-item,
+.modern .personal-info,
+.modern .summary-section {
+    page-break-inside: avoid;
+}
+
+.modern .section-title {
+    page-break-after: avoid;
+}

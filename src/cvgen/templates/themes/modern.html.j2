@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="{{ lang }}">
+<head>
+    <meta charset="UTF-8">
+    <title>{{ personal.full_name }} - CV</title>
+    <style>{{ styles }}</style>
+</head>
+<body class="modern">
+    <div class="container">
+        {# Personal Info Section #}
+        <div class="personal-info">
+            <div class="personal-info-content">
+                <div class="personal-name-title">
+                    <h1 class="name">{{ personal.full_name }}</h1>
+                    {% if personal.title %}
+                    <p class="title">{{ personal.title }}</p>
+                    {% endif %}
+                </div>
+                <div class="contact-info">
+                    {% if personal.contact.email %}
+                    <div class="contact-row">
+                        <span class="contact-label">{{ t.email }}:</span>
+                        <a href="mailto:{{ personal.contact.email }}" class="contact-link">{{ personal.contact.email }}</a>
+                    </div>
+                    {% endif %}
+                    {% if personal.contact.phone %}
+                    <div class="contact-row">
+                        <span class="contact-label">{{ t.phone }}:</span>
+                        <a href="tel:{{ personal.contact.phone }}" class="contact-link">{{ personal.contact.phone }}</a>
+                    </div>
+                    {% endif %}
+                    {% if personal.contact.location %}
+                    <div class="contact-row">
+                        <span class="contact-label">{{ t.location }}:</span>
+                        <span class="contact-value">{{ personal.contact.location }}</span>
+                    </div>
+                    {% endif %}
+                    {% if personal.contact.website %}
+                    <div class="contact-row">
+                        <span class="contact-label">{{ t.website }}:</span>
+                        <a href="{{ personal.contact.website }}" class="contact-link" target="_blank" rel="noopener">{{ personal.contact.website | replace("https://", "") | replace("http://", "") }}</a>
+                    </div>
+                    {% endif %}
+                    {% for social in personal.contact.socials %}
+                    {% if social.platform != "website" or not personal.contact.website %}
+                    <div class="contact-row">
+                        <span class="contact-label">{{ social.platform }}:</span>
+                        <a href="{{ social.url }}" class="contact-link" target="_blank" rel="noopener">{{ social.url | replace("https://", "") | replace("http://", "") | replace("www.", "") }}</a>
+                    </div>
+                    {% endif %}
+                    {% endfor %}
+                </div>
+            </div>
+        </div>
+
+        {# Experience #}
+        {% if experience.experiences %}
+        <section class="section">
+            <h2 class="section-title">{{ t.experience }}</h2>
+            {% for exp in experience.experiences %}
+            <div class="entry">
+                <div class="entry-header">
+                    <h3 class="entry-title">{{ exp.role }} at {{ exp.company.split(' – ')[0] }}</h3>
+                    <span class="entry-date">
+                        {{ exp.start|format_date }} –
+                        {% if exp.current %}{{ t.present }}{% else %}{{ exp.end|format_date }}{% endif %}
+                    </span>
+                </div>
+                <div class="entry-subtitle">
+                    {% if exp.projects %}
+                        {% for project in exp.projects %}
+                            <span class="company">{{ project.name }}</span>
+                            {% if not loop.last %}<span class="project-separator"> • </span>{% endif %}
+                        {% endfor %}
+                    {% else %}
+                        <span class="company">{{ exp.company }}</span>
+                    {% endif %}
+                    {% if exp.location %}
+                    <span class="location">{{ exp.location }}</span>
+                    {% endif %}
+                </div>
+                {% if exp.summary %}
+                <p class="entry-summary">{{ exp.summary }}</p>
+                {% endif %}
+                {% if exp.achievements %}
+                <ul class="achievements">
+                    {% for achievement in exp.achievements %}
+                    <li>{{ achievement }}</li>
+                    {% endfor %}
+                </ul>
+                {% endif %}
+
+
+            </div>
+            {% endfor %}
+        </section>
+        {% endif %}
+
+    </div>
+</body>
+</html>
