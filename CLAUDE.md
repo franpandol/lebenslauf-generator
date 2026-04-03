@@ -8,7 +8,7 @@ CVGen is a professional CV/Resume PDF generator built with Python 3.12 and uv.
 It converts structured JSON into PDF resumes and includes:
 - A CLI (`cvgen`)
 - A static Pyodide web UI under `web/` (in-browser preview; Print / Save as PDF)
-- Internationalization support for Spanish and English
+- Internationalization for CV output: English, Spanish, and German (`--lang` / web “Language for generated CV”)
 - A modern template theme (`modern`)
 
 ## Development Commands
@@ -91,7 +91,7 @@ uv run pre-commit run --all-files
   - Handles JSON parsing and Pydantic validation errors gracefully
 
 - **`i18n.py`**: Internationalization
-  - Type-safe language literals: `Language = Literal["es", "en"]`
+  - Type-safe language literals: `Language = Literal["en", "es", "de"]`; `CV_OUTPUT_LANG_CODES` for validation
   - `t(lang, key)`: Get single translation
   - `get_all_translations(lang)`: Get all translations for a language
   - Translation keys cover section headers, skill categories, and field labels
@@ -111,7 +111,7 @@ uv run pre-commit run --all-files
 
 - **`web/`** (package): `schemas.py` with `WebFormPayload` for shared validation
 
-- **`web/`** (repo root): Static Pyodide app (`index.html`, `static/`, `wheels/*.whl` + `wheels/manifest.json` after `uv run cvgen build-web` or `scripts/sync_pyodide_wheel.py`)
+- **`web/`** (repo root): Static Pyodide app (`index.html`, `static/`, `wheels/*.whl` + `wheels/manifest.json` after `uv run cvgen build-web` or `scripts/sync_pyodide_wheel.py`). **Rebuild the wheel after changing Python code** (e.g. `Language` / `WebFormPayload` / renderer); otherwise the UI can show validation errors for newer options such as `lang=de`. UI copy is translated in `static/js/app.js` (`UI_STRINGS`); interface language uses `#ui-lang` and persists as `localStorage` key `cvgen-ui-lang` (default follows `navigator.language` for Spanish or German).
 
 - **`cli.py`**: Typer-based CLI with rich console output
   - Single `build` command with required and optional parameters

@@ -47,6 +47,8 @@ cd web && python -m http.server 8765
 
 Open `http://127.0.0.1:8765`. Use **Print / Save as PDF** for a PDF (browser-dependent layout). For WeasyPrint-identical PDFs, use the CLI above.
 
+The editor chrome supports **English, Spanish, or German** (interface language selector in the header; choice is saved in `localStorage` as `cvgen-ui-lang`). That is separate from **CV labels language** (`en` / `es` / `de` in the form), which controls section titles and dates inside the rendered CV.
+
 ## Data Format
 
 `personal.json`:
